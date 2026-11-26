@@ -50,21 +50,21 @@ env:
     secret: RESEND_FROM
     availability:
       - RUNTIME
+  - variable: ADMIN_PASSWORD
+    secret: ADMIN_PASSWORD
+    availability:
+      - RUNTIME
+  - variable: ADMIN_SESSION_SECRET
+    secret: ADMIN_SESSION_SECRET
+    availability:
+      - RUNTIME
 
-# Other email + admin secrets (create, then uncomment):
+# Other secrets (create, then add above):
 #   firebase apphosting:secrets:set RESEND_API_KEY --project hekomimoto
-#   firebase apphosting:secrets:set ADMIN_PASSWORD --project hekomimoto
-#   firebase apphosting:secrets:set ADMIN_SESSION_SECRET --project hekomimoto
 #   firebase apphosting:secrets:set FIREBASE_SERVICE_ACCOUNT_JSON --project hekomimoto
 #
 #   - variable: RESEND_API_KEY
 #     secret: RESEND_API_KEY
-#     availability: [RUNTIME]
-#   - variable: ADMIN_PASSWORD
-#     secret: ADMIN_PASSWORD
-#     availability: [RUNTIME]
-#   - variable: ADMIN_SESSION_SECRET
-#     secret: ADMIN_SESSION_SECRET
 #     availability: [RUNTIME]
 #   - variable: FIREBASE_SERVICE_ACCOUNT_JSON
 #     secret: FIREBASE_SERVICE_ACCOUNT_JSON

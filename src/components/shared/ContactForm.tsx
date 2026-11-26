@@ -1,9 +1,10 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useRef, useState, type FormEvent } from "react";
-import { Camera, Loader2, X } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { Loader2, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { PhotoAddButtons } from "@/components/shared/PhotoAddButtons";
 import { cn } from "@/lib/utils";
 
 type ContactFormProps = {
@@ -20,7 +21,6 @@ export function ContactForm({
 }: ContactFormProps) {
   const t = useTranslations("form");
   const locale = useLocale();
-  const inputRef = useRef<HTMLInputElement>(null);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -172,26 +172,14 @@ export function ContactForm({
           {messageOnly ? null : " *"}
         </p>
         <p className="mb-3 text-xs text-muted/80">{t("photosHint")}</p>
-        <input
-          ref={inputRef}
-          type="file"
-          accept="image/*"
-          capture="environment"
-          multiple
-          className="sr-only"
-          onChange={(e) => {
-            addFiles(e.target.files);
-            if (e.target.files?.length) setMessageOnly(false);
+        <PhotoAddButtons
+          takePhotoLabel={t("takePhoto")}
+          fromGalleryLabel={t("fromGallery")}
+          onAdd={(list) => {
+            addFiles(list);
+            if (list?.length) setMessageOnly(false);
           }}
         />
-        <button
-          type="button"
-          onClick={() => inputRef.current?.click()}
-          className="inline-flex items-center gap-2 rounded-lg border border-dashed border-white/20 px-4 py-3 text-sm text-muted transition-colors hover:border-accent hover:text-accent"
-        >
-          <Camera className="h-4 w-4" />
-          {t("addPhotos")}
-        </button>
         {previews.length > 0 ? (
           <ul className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
             {previews.map((src, i) => (

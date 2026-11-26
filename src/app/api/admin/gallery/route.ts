@@ -7,6 +7,9 @@ import {
   ensureGallerySeeded,
   importWordpressGalleryImages,
   mirrorRemoteGalleryImagesToStorage,
+  moveFeaturedHomeImage,
+  reorderFeaturedHomeImages,
+  reorderGalleryImages,
   setGalleryImageFeatured,
   updateGalleryImage,
 } from "@/lib/gallery/store";
@@ -86,6 +89,7 @@ export async function POST(request: Request) {
     const image = await createGalleryImage({
       alt: String(form.get("alt") ?? ""),
       sortOrder: sortRaw ? Number(sortRaw) : undefined,
+      category: String(form.get("category") ?? "") || null,
       featuredOnHome: asBool(form.get("featuredOnHome")) ?? false,
       file,
       beforeFile: asFile(form.get("beforeFile")),
@@ -109,13 +113,37 @@ export async function PATCH(request: Request) {
   try {
     const contentType = request.headers.get("content-type") ?? "";
 
-    // Quick featured toggle from the gallery grid
+    // Quick featured toggle / reorder from the gallery grid
     if (contentType.includes("application/json")) {
       const body = (await request.json().catch(() => null)) as {
         id?: string;
         featuredOnHome?: boolean;
+        action?: string;
+        direction?: number;
+        orderedIds?: string[];
       } | null;
       const id = String(body?.id ?? "").trim();
+
+      if (body?.action === "moveFeatured") {
+        if (!id || (body.direction !== -1 && body.direction !== 1)) {
+          return NextResponse.json({ error: "Missing fields." }, { status: 400 });
+        }
+        const image = await moveFeaturedHomeImage(id, body.direction);
+        return NextResponse.json({ ok: true, image });
+      }
+
+      if (body?.action === "reorder") {
+        const orderedIds = Array.isArray(body.orderedIds) ? body.orderedIds : [];
+        const images = await reorderGalleryImages(orderedIds);
+        return NextResponse.json({ ok: true, images });
+      }
+
+      if (body?.action === "reorderFeatured") {
+        const orderedIds = Array.isArray(body.orderedIds) ? body.orderedIds : [];
+        const images = await reorderFeaturedHomeImages(orderedIds);
+        return NextResponse.json({ ok: true, images });
+      }
+
       if (!id || typeof body?.featuredOnHome !== "boolean") {
         return NextResponse.json({ error: "Missing fields." }, { status: 400 });
       }
@@ -133,6 +161,7 @@ export async function PATCH(request: Request) {
     const image = await updateGalleryImage(id, {
       alt: String(form.get("alt") ?? ""),
       sortOrder: sortRaw ? Number(sortRaw) : undefined,
+      category: String(form.get("category") ?? "") || null,
       featuredOnHome: asBool(form.get("featuredOnHome")),
       file: asFile(form.get("file")),
       beforeFile: asFile(form.get("beforeFile")),

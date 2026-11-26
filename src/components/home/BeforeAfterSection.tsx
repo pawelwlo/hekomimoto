@@ -9,6 +9,8 @@ export async function BeforeAfterSection() {
   const tCta = await getTranslations("cta");
   const featured = await getFeaturedHomeGalleryItems();
 
+  if (featured.length === 0) return null;
+
   return (
     <section className="bg-surface/50 py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 md:px-6">

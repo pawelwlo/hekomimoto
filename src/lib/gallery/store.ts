@@ -1,7 +1,11 @@
 import { randomUUID } from "crypto";
 import { getAdminBucket, getAdminDb } from "@/lib/firebase-admin";
-import { localGalleryItems } from "@/content/gallery";
 import {
+  localGalleryItems,
+  type GalleryCategory,
+} from "@/content/gallery";
+import {
+  GALLERY_CATEGORIES,
   MAX_FEATURED_HOME,
   type GalleryImage,
   type GalleryImageInput,
@@ -13,7 +17,23 @@ function nowIso() {
   return new Date().toISOString();
 }
 
+function asCategory(value: unknown): GalleryCategory | null {
+  if (typeof value !== "string") return null;
+  return (GALLERY_CATEGORIES as string[]).includes(value)
+    ? (value as GalleryCategory)
+    : null;
+}
+
 function asImage(id: string, data: Record<string, unknown>): GalleryImage {
+  const featuredOnHome = Boolean(data.featuredOnHome);
+  const featuredSortOrder =
+    typeof data.featuredSortOrder === "number"
+      ? data.featuredSortOrder
+      : featuredOnHome
+        ? typeof data.sortOrder === "number"
+          ? data.sortOrder
+          : 0
+        : null;
   return {
     id,
     src: String(data.src ?? ""),
@@ -22,7 +42,9 @@ function asImage(id: string, data: Record<string, unknown>): GalleryImage {
     afterSrc: data.afterSrc ? String(data.afterSrc) : null,
     alt: String(data.alt ?? ""),
     sortOrder: typeof data.sortOrder === "number" ? data.sortOrder : 0,
-    featuredOnHome: Boolean(data.featuredOnHome),
+    category: asCategory(data.category),
+    featuredOnHome,
+    featuredSortOrder,
     storagePaths: Array.isArray(data.storagePaths)
       ? data.storagePaths.map(String)
       : [],
@@ -87,7 +109,9 @@ async function seedLocalGalleryIfEmpty(): Promise<GalleryImage[]> {
       afterSrc: item.afterSrc ?? null,
       alt: item.alt,
       sortOrder: index,
+      category: item.category ?? null,
       featuredOnHome: index < MAX_FEATURED_HOME,
+      featuredSortOrder: index < MAX_FEATURED_HOME ? index : null,
       storagePaths: [],
       createdAt: now,
       updatedAt: now,
@@ -97,6 +121,29 @@ async function seedLocalGalleryIfEmpty(): Promise<GalleryImage[]> {
   });
   await batch.commit();
   return seeded;
+}
+
+/** Keep local seed metadata (e.g. vandalism category) in sync on existing docs. */
+async function syncLocalGalleryMetadata() {
+  const db = getAdminDb();
+  const batch = db.batch();
+  let writes = 0;
+
+  for (const item of localGalleryItems) {
+    if (!item.category) continue;
+    const ref = db.collection(COLLECTION).doc(item.id);
+    const snap = await ref.get();
+    if (!snap.exists) continue;
+    const data = snap.data() as Record<string, unknown>;
+    if (asCategory(data.category) === item.category) continue;
+    batch.update(ref, {
+      category: item.category,
+      updatedAt: nowIso(),
+    });
+    writes += 1;
+  }
+
+  if (writes > 0) await batch.commit();
 }
 
 function isOwnedStorageUrl(src: string) {
@@ -302,7 +349,9 @@ export async function importWordpressGalleryImages(options?: {
         afterSrc: null,
         alt: item.alt || "Hekomimoto PDR",
         sortOrder: nextOrder,
+        category: null,
         featuredOnHome: false,
+        featuredSortOrder: null,
         storagePaths,
         createdAt: now,
         updatedAt: now,
@@ -389,6 +438,7 @@ export async function mirrorRemoteGalleryImagesToStorage(options?: {
 /** Seed local files if empty, then import any missing WordPress gallery photos. */
 export async function ensureGallerySeeded(): Promise<GalleryImage[]> {
   await seedLocalGalleryIfEmpty();
+  await syncLocalGalleryMetadata();
   try {
     // Metadata-only sync keeps admin listing fast; use "Pobierz do Storage" to copy files.
     const { images } = await importWordpressGalleryImages({ download: false });
@@ -401,9 +451,23 @@ export async function ensureGallerySeeded(): Promise<GalleryImage[]> {
 
 export async function listFeaturedHomeImages(): Promise<GalleryImage[]> {
   const images = await listGalleryImages();
-  const featured = images.filter((image) => image.featuredOnHome);
-  if (featured.length > 0) return featured.slice(0, MAX_FEATURED_HOME);
-  return images.slice(0, MAX_FEATURED_HOME);
+  // Only explicitly starred images — order by featuredSortOrder (not gallery sort).
+  return images
+    .filter((image) => image.featuredOnHome)
+    .sort(
+      (a, b) =>
+        (a.featuredSortOrder ?? a.sortOrder) -
+          (b.featuredSortOrder ?? b.sortOrder) ||
+        a.createdAt.localeCompare(b.createdAt),
+    )
+    .slice(0, MAX_FEATURED_HOME);
+}
+
+async function nextFeaturedSortOrder(excludeId?: string) {
+  const featured = await listFeaturedHomeImages();
+  const others = featured.filter((image) => image.id !== excludeId);
+  if (others.length === 0) return 0;
+  return Math.max(...others.map((image) => image.featuredSortOrder ?? 0)) + 1;
 }
 
 async function publicUpload(
@@ -435,6 +499,7 @@ async function deleteStoragePaths(paths: string[]) {
 export async function createGalleryImage(input: {
   alt: string;
   sortOrder?: number;
+  category?: GalleryCategory | string | null;
   featuredOnHome?: boolean;
   file: File;
   beforeFile?: File | null;
@@ -446,6 +511,7 @@ export async function createGalleryImage(input: {
 
   const featuredOnHome = Boolean(input.featuredOnHome);
   await assertFeaturedSlotAvailable(featuredOnHome);
+  const category = asCategory(input.category ?? null);
 
   const id = randomUUID();
   const storagePaths: string[] = [];
@@ -476,6 +542,9 @@ export async function createGalleryImage(input: {
       : existing.length > 0
         ? Math.max(...existing.map((i) => i.sortOrder)) + 1
         : 0;
+  const featuredSortOrder = featuredOnHome
+    ? await nextFeaturedSortOrder()
+    : null;
 
   const now = nowIso();
   const record: GalleryImage = {
@@ -486,7 +555,9 @@ export async function createGalleryImage(input: {
     afterSrc,
     alt,
     sortOrder,
+    category,
     featuredOnHome,
+    featuredSortOrder,
     storagePaths,
     createdAt: now,
     updatedAt: now,
@@ -551,6 +622,17 @@ export async function updateGalleryImage(
     await assertFeaturedSlotAvailable(true, id);
   }
 
+  let featuredSortOrder = existing.featuredSortOrder;
+  if (!featuredOnHome) {
+    featuredSortOrder = null;
+  } else if (input.featuredSortOrder !== undefined) {
+    featuredSortOrder = input.featuredSortOrder;
+  } else if (!existing.featuredOnHome) {
+    featuredSortOrder = await nextFeaturedSortOrder(id);
+  } else if (featuredSortOrder == null) {
+    featuredSortOrder = await nextFeaturedSortOrder(id);
+  }
+
   const now = nowIso();
   const updated: GalleryImage = {
     ...existing,
@@ -570,7 +652,12 @@ export async function updateGalleryImage(
     alt: input.alt?.trim() || existing.alt,
     sortOrder:
       typeof input.sortOrder === "number" ? input.sortOrder : existing.sortOrder,
+    category:
+      input.category !== undefined
+        ? asCategory(input.category)
+        : existing.category,
     featuredOnHome,
+    featuredSortOrder,
     storagePaths,
     updatedAt: now,
   };
@@ -584,6 +671,98 @@ export async function updateGalleryImage(
 
 export async function setGalleryImageFeatured(id: string, featuredOnHome: boolean) {
   return updateGalleryImage(id, { featuredOnHome });
+}
+
+/** Persist gallery list order from an ordered id list (admin drag-and-drop). */
+export async function reorderGalleryImages(orderedIds: string[]) {
+  const unique = [...new Set(orderedIds.map((id) => id.trim()).filter(Boolean))];
+  if (unique.length === 0) throw new Error("Nothing to reorder.");
+
+  const existing = await listGalleryImages();
+  const byId = new Map(existing.map((image) => [image.id, image]));
+  for (const id of unique) {
+    if (!byId.has(id)) throw new Error(`Image not found: ${id}`);
+  }
+
+  const remaining = existing
+    .filter((image) => !unique.includes(image.id))
+    .map((image) => image.id);
+  const finalOrder = [...unique, ...remaining];
+
+  const db = getAdminDb();
+  const batch = db.batch();
+  const now = nowIso();
+  finalOrder.forEach((id, index) => {
+    batch.update(db.collection(COLLECTION).doc(id), {
+      sortOrder: index,
+      updatedAt: now,
+    });
+  });
+  await batch.commit();
+
+  return listGalleryImages();
+}
+
+/** Persist homepage featured order from an ordered id list. */
+export async function reorderFeaturedHomeImages(orderedIds: string[]) {
+  const unique = [...new Set(orderedIds.map((id) => id.trim()).filter(Boolean))];
+  if (unique.length === 0) throw new Error("Nothing to reorder.");
+
+  const featured = await listFeaturedHomeImages();
+  const featuredIds = new Set(featured.map((image) => image.id));
+  for (const id of unique) {
+    if (!featuredIds.has(id)) {
+      throw new Error("Only homepage images can be reordered here.");
+    }
+  }
+
+  const db = getAdminDb();
+  const batch = db.batch();
+  const now = nowIso();
+  unique.forEach((id, index) => {
+    batch.update(db.collection(COLLECTION).doc(id), {
+      featuredSortOrder: index,
+      updatedAt: now,
+    });
+  });
+  await batch.commit();
+
+  return listFeaturedHomeImages();
+}
+
+/** Swap / move a featured image left (-1) or right (+1) in the homepage strip. */
+export async function moveFeaturedHomeImage(id: string, direction: -1 | 1) {
+  const featured = await listFeaturedHomeImages();
+  const index = featured.findIndex((image) => image.id === id);
+  if (index < 0) throw new Error("Image is not on the homepage.");
+  const targetIndex = index + direction;
+  if (targetIndex < 0 || targetIndex >= featured.length) {
+    return featured[index]!;
+  }
+
+  const current = featured[index]!;
+  const neighbor = featured[targetIndex]!;
+  const currentOrder = current.featuredSortOrder ?? index;
+  const neighborOrder = neighbor.featuredSortOrder ?? targetIndex;
+
+  const db = getAdminDb();
+  const now = nowIso();
+  await Promise.all([
+    db.collection(COLLECTION).doc(current.id).update({
+      featuredSortOrder: neighborOrder,
+      updatedAt: now,
+    }),
+    db.collection(COLLECTION).doc(neighbor.id).update({
+      featuredSortOrder: currentOrder,
+      updatedAt: now,
+    }),
+  ]);
+
+  return {
+    ...current,
+    featuredSortOrder: neighborOrder,
+    updatedAt: now,
+  };
 }
 
 export async function deleteGalleryImage(id: string) {

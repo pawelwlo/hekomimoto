@@ -282,7 +282,7 @@
     "filters": {
       "hail": "Hail",
       "parking": "Parking",
-      "vandalism": "Vandalism",
+      "vandalism": "Acts of vandalism",
       "classic": "Classics"
     },
     "lightboxClose": "Close",
@@ -326,11 +326,13 @@
     "message": "Message",
     "messagePlaceholder": "Describe the damage, make and model…",
     "photos": "Damage photos",
-    "photosHint": "Up to 6 photos, 5 MB each. On mobile you can take photos right away.",
+    "photosHint": "Up to 6 photos, 5 MB each. On mobile: take a photo with the camera or choose from your gallery.",
     "photosRequired": "Add at least one photo, or check that you’re sending a message only.",
     "messageOnly": "I don’t have photos yet / I only want to send a message",
     "messageRequired": "Please write a message if you’re not attaching photos.",
     "addPhotos": "Add photos",
+    "takePhoto": "Take photo",
+    "fromGallery": "From gallery",
     "removePhoto": "Remove",
     "submit": "Send request",
     "sending": "Sending…",

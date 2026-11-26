@@ -28,13 +28,56 @@ export const teamImages: string[] = [];
 
 const G = "/images/galeria";
 
+/** Before/after pair used on the vandalism service hero */
+export const vandalismHeroPair = {
+  before: {
+    src: `${G}/20230110_100342.jpg`,
+    alt: "MINI — wgniecenie błotnika tylnego przed PDR",
+  },
+  after: {
+    src: `${G}/20230110_145529.jpg`,
+    alt: "MINI — wgniecenie błotnika tylnego po PDR",
+  },
+} as const;
+
+/** Before/after pair used on the parking-dents service hero */
+export const parkingHeroPair = {
+  before: {
+    src: `${G}/20260119_140242.jpg`,
+    alt: "Czerwone Volvo — wgniecenie drzwi przed PDR",
+  },
+  after: {
+    src: `${G}/20260119_134245.jpg`,
+    alt: "Czerwone Volvo — drzwi po usunięciu wgniecenia PDR",
+  },
+} as const;
+
+/** Single image used on the mobile PDR service hero */
+export const mobileHeroImage = {
+  src: `${G}/20260918_095238.jpg`,
+  alt: "Czerwone Ferrari na podnośniku w warsztacie Hekomimoto",
+} as const;
+
+/** Before/after pair used on the hail service hero */
+export const hailHeroPair = {
+  before: {
+    src: `${G}/44902.jpg`,
+    alt: "Czerwona karoseria — lokalne wgniecenia z miarką Autoonline",
+  },
+  after: {
+    src: `${G}/44903.jpg`,
+    alt: "Czerwona blacha — pofalowania widoczne w odbiciu lampy",
+  },
+} as const;
+
 /** Local gallery fallback — `public/images/galeria` */
 export const localGalleryItems: GalleryItem[] = [
   {
     id: "mini-rear-quarter",
-    src: `${G}/20230110_145529.jpg`,
-    beforeSrc: `${G}/20230110_100342.jpg`,
-    afterSrc: `${G}/20230110_145529.jpg`,
+    category: "vandalism",
+    src: vandalismHeroPair.after.src,
+    beforeSrc: vandalismHeroPair.before.src,
+    afterSrc: vandalismHeroPair.after.src,
     alt: "MINI — wgniecenie błotnika tylnego przed i po PDR",
     width: 887,
     height: 1920,
@@ -54,45 +97,39 @@ export const localGalleryItems: GalleryItem[] = [
     height: 1920,
   },
   {
-    id: "volvo-red-door-1",
-    src: `${G}/20260119_134245.jpg`,
-    alt: "Czerwone Volvo — detal drzwi po usuwaniu wgnieceń",
-    width: 1081,
-    height: 1920,
-  },
-  {
-    id: "volvo-red-door-2",
-    src: `${G}/20260119_140242.jpg`,
-    alt: "Czerwone Volvo — gładka powierzchnia drzwi po PDR",
+    id: "volvo-red-door",
+    category: "parking",
+    src: parkingHeroPair.after.src,
+    beforeSrc: parkingHeroPair.before.src,
+    afterSrc: parkingHeroPair.after.src,
+    alt: "Czerwone Volvo — wgniecenie drzwi przed i po PDR",
     width: 1081,
     height: 1920,
   },
   {
     id: "ferrari-lift",
-    src: `${G}/20260918_095238.jpg`,
-    alt: "Czerwone Ferrari na podnośniku w warsztacie Hekomimoto",
+    src: mobileHeroImage.src,
+    alt: mobileHeroImage.alt,
     width: 1440,
     height: 1920,
   },
   {
-    id: "red-dent-measure",
-    src: `${G}/44902.jpg`,
-    alt: "Czerwona karoseria — lokalne wgniecenia z miarką Autoonline",
+    id: "red-hail-panel",
+    category: "hail",
+    src: hailHeroPair.before.src,
+    beforeSrc: hailHeroPair.before.src,
+    afterSrc: hailHeroPair.after.src,
+    alt: "Czerwona karoseria — wgniecenia po gradobiciu",
     width: 1440,
     height: 1920,
-  },
-  {
-    id: "red-panel-waves",
-    src: `${G}/44903.jpg`,
-    alt: "Czerwona blacha — pofalowania widoczne w odbiciu lampy",
-    width: 1200,
-    height: 1600,
   },
 ];
 
 function toGalleryItem(image: GalleryImage): GalleryItem {
+  const local = localGalleryItems.find((item) => item.id === image.id);
   return {
     id: image.id,
+    category: image.category ?? local?.category,
     src: image.src,
     fullSrc: image.fullSrc ?? undefined,
     beforeSrc: image.beforeSrc ?? undefined,
@@ -150,14 +187,21 @@ export async function getGalleryItems(): Promise<GalleryItem[]> {
 export async function getFeaturedHomeGalleryItems(): Promise<GalleryItem[]> {
   noStore();
   try {
-    const { listFeaturedHomeImages } = await import("@/lib/gallery/store");
-    const images = await listFeaturedHomeImages();
-    if (images.length > 0) return images.map(toGalleryItem);
+    const { listFeaturedHomeImages, listGalleryImages } = await import(
+      "@/lib/gallery/store"
+    );
+    const featured = await listFeaturedHomeImages();
+    if (featured.length > 0) return featured.map(toGalleryItem);
+
+    // Gallery is live but nothing is starred — respect that (show none).
+    const all = await listGalleryImages();
+    if (all.length > 0) return [];
   } catch (error) {
     console.error(
       "[gallery] featured list failed, using local fallback",
       error,
     );
   }
+  // Fresh install / Firestore unavailable — local preview only.
   return localGalleryItems.slice(0, 4);
 }

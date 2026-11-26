@@ -2,8 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Camera, ChevronLeft, ChevronRight, Loader2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Loader2, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { PhotoAddButtons } from "@/components/shared/PhotoAddButtons";
 import { cn } from "@/lib/utils";
 import { monthMatrix, todayWarsawDate } from "@/lib/booking/time";
 
@@ -320,21 +321,11 @@ export function BookingCalendar() {
 
           <div>
             <p className="mb-1.5 text-sm text-muted">{t("photos")} *</p>
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-white/20 px-4 py-3 text-sm text-muted transition-colors hover:border-accent hover:text-accent">
-              <Camera className="h-4 w-4" />
-              {tForm("addPhotos")}
-              <input
-                type="file"
-                accept="image/*"
-                multiple
-                capture="environment"
-                className="hidden"
-                onChange={(e) => {
-                  addFiles(e.target.files);
-                  e.target.value = "";
-                }}
-              />
-            </label>
+            <PhotoAddButtons
+              takePhotoLabel={tForm("takePhoto")}
+              fromGalleryLabel={tForm("fromGallery")}
+              onAdd={addFiles}
+            />
             <p className="mt-2 text-xs text-muted">{tForm("photosHint")}</p>
             {previews.length ? (
               <div className="mt-3 flex flex-wrap gap-2">

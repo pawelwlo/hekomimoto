@@ -132,7 +132,14 @@ export function AdminPanel() {
         body: JSON.stringify({ password }),
       });
       if (!res.ok) {
-        setLoginError("Nieprawidłowe hasło.");
+        const data = (await res.json().catch(() => null)) as {
+          error?: string;
+        } | null;
+        setLoginError(
+          data?.error === "ADMIN_PASSWORD is not configured."
+            ? "Hasło admina nie jest skonfigurowane na serwerze."
+            : "Nieprawidłowe hasło.",
+        );
         setBusy(false);
         return;
       }

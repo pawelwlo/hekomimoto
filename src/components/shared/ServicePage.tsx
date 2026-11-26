@@ -3,8 +3,14 @@ import { Check } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CTASection } from "@/components/shared/CTASection";
 import { GlassPanel } from "@/components/ui/GlassPanel";
+import { ServiceHeroImagePair } from "@/components/shared/ServiceHeroImagePair";
 import Image from "next/image";
-import { getGalleryItems } from "@/content/gallery";
+import {
+  hailHeroPair,
+  mobileHeroImage,
+  parkingHeroPair,
+  vandalismHeroPair,
+} from "@/content/gallery";
 import type { ServiceKey } from "@/types";
 
 const benefitKeys = ["paint", "fast", "cost"] as const;
@@ -18,8 +24,16 @@ export async function ServicePageContent({ serviceKey }: ServicePageProps) {
   const tWhy = await getTranslations("whyUs");
   const tProcess = await getTranslations("process");
   const tPages = await getTranslations("servicePages");
-  const sample = (await getGalleryItems())[0];
+  const tBeforeAfter = await getTranslations("beforeAfter");
   const isMobile = serviceKey === "mobile";
+  const heroPair =
+    serviceKey === "vandalism"
+      ? vandalismHeroPair
+      : serviceKey === "parking"
+        ? parkingHeroPair
+        : serviceKey === "hail"
+          ? hailHeroPair
+          : null;
 
   return (
     <>
@@ -40,13 +54,41 @@ export async function ServicePageContent({ serviceKey }: ServicePageProps) {
               {t("mobile.roomNote")}
             </p>
           ) : null}
+          {heroPair ? (
+            <ServiceHeroImagePair
+              images={[
+                {
+                  src: heroPair.before.src,
+                  alt: heroPair.before.alt,
+                  label: tBeforeAfter("before"),
+                },
+                {
+                  src: heroPair.after.src,
+                  alt: heroPair.after.alt,
+                  label: tBeforeAfter("after"),
+                },
+              ]}
+            />
+          ) : null}
+          {isMobile ? (
+            <div className="relative mt-8 aspect-[3/4] max-w-md overflow-hidden rounded-2xl border border-white/10 sm:max-w-lg">
+              <Image
+                src={mobileHeroImage.src}
+                alt={mobileHeroImage.alt}
+                fill
+                priority
+                className="object-cover"
+                sizes="(max-width: 640px) 90vw, 512px"
+              />
+            </div>
+          ) : null}
         </div>
       </section>
 
       {!isMobile ? (
         <section className="py-16 md:py-20">
-          <div className="mx-auto grid max-w-7xl gap-10 px-4 md:grid-cols-2 md:px-6">
-            <div>
+          <div className="mx-auto max-w-7xl px-4 md:px-6">
+            <div className="max-w-2xl">
               <SectionHeading
                 align="left"
                 title={t("benefitsTitle")}
@@ -67,31 +109,6 @@ export async function ServicePageContent({ serviceKey }: ServicePageProps) {
                   </li>
                 ))}
               </ul>
-            </div>
-            {sample ? (
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10">
-                <Image
-                  src={sample.src}
-                  alt={sample.alt}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-              </div>
-            ) : null}
-          </div>
-        </section>
-      ) : sample ? (
-        <section className="py-16 md:py-20">
-          <div className="mx-auto max-w-7xl px-4 md:px-6">
-            <div className="relative mx-auto aspect-[4/3] max-w-3xl overflow-hidden rounded-2xl border border-white/10">
-              <Image
-                src={sample.src}
-                alt={sample.alt}
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
             </div>
           </div>
         </section>
