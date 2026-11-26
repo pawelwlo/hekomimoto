@@ -1,7 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Loader2, Pencil, Plus, Star, Trash2 } from "lucide-react";
+import {
+  Download,
+  HardDriveDownload,
+  Loader2,
+  Pencil,
+  Plus,
+  Star,
+  Trash2,
+} from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 import {
@@ -81,6 +89,21 @@ export function AdminGalleryPanel() {
 
   const featuredCount = useMemo(
     () => images.filter((image) => image.featuredOnHome).length,
+    [images],
+  );
+
+  const remoteCount = useMemo(
+    () =>
+      images.filter((image) =>
+        [image.src, image.fullSrc, image.beforeSrc, image.afterSrc].some(
+          (src) =>
+            Boolean(src) &&
+            /^https?:\/\//i.test(String(src)) &&
+            !/firebasestorage\.googleapis\.com|storage\.googleapis\.com|\.firebasestorage\.app/i.test(
+              String(src),
+            ),
+        ),
+      ).length,
     [images],
   );
 
@@ -176,6 +199,77 @@ export function AdminGalleryPanel() {
     }
   }
 
+  async function importFromWordpress() {
+    setBusy(true);
+    setMessage(null);
+    try {
+      const res = await fetch("/api/admin/gallery", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "importWordpress" }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setMessage(data.error ?? "Import z WordPress nie powiódł się.");
+      } else {
+        const imported = Number(data.imported ?? 0);
+        setMessage(
+          imported > 0
+            ? `Zaimportowano ${imported} zdjęć z WordPress. Kliknij „Pobierz do Storage”, żeby skopiować pliki.`
+            : "Brak nowych zdjęć z WordPress do zaimportowania.",
+        );
+        if (Array.isArray(data.images)) {
+          setImages(data.images);
+        } else {
+          await refresh();
+        }
+      }
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function downloadRemoteToStorage() {
+    setBusy(true);
+    setMessage("Pobieranie zdjęć WordPress do Storage…");
+    let mirroredTotal = 0;
+    let failedTotal = 0;
+
+    try {
+      for (;;) {
+        const res = await fetch("/api/admin/gallery", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "mirrorRemote", limit: 12 }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          setMessage(data.error ?? "Pobieranie do Storage nie powiodło się.");
+          return;
+        }
+
+        mirroredTotal += Number(data.mirrored ?? 0);
+        failedTotal += Number(data.failed ?? 0);
+        if (Array.isArray(data.images)) setImages(data.images);
+
+        const remaining = Number(data.remaining ?? 0);
+        setMessage(
+          `Pobrano ${mirroredTotal} zdjęć… pozostało ${remaining}.`,
+        );
+        if (remaining <= 0) break;
+      }
+
+      setMessage(
+        failedTotal > 0
+          ? `Gotowe: skopiowano ${mirroredTotal} zdjęć (${failedTotal} błędów).`
+          : `Gotowe: skopiowano ${mirroredTotal} zdjęć do Firebase Storage.`,
+      );
+      await refresh();
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function toggleFeatured(image: GalleryImage) {
     const next = !image.featuredOnHome;
     if (next && featuredCount >= MAX_FEATURED_HOME) {
@@ -228,12 +322,35 @@ export function AdminGalleryPanel() {
             Dodawaj, edytuj i usuwaj zdjęcia. Gwiazdką oznacz do{" "}
             {MAX_FEATURED_HOME} na stronę główną ({featuredCount}/
             {MAX_FEATURED_HOME}).
+            {remoteCount > 0
+              ? ` ${remoteCount} zdjęć nadal na WordPress — użyj „Pobierz do Storage” przed usunięciem WP.`
+              : " Wszystkie zdjęcia są w Firebase Storage."}
           </p>
         </div>
-        <Button size="sm" disabled={busy} onClick={startCreate}>
-          <Plus className="h-4 w-4" />
-          Dodaj zdjęcie
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            size="sm"
+            variant="secondary"
+            disabled={busy}
+            onClick={() => void importFromWordpress()}
+          >
+            <Download className="h-4 w-4" />
+            Import WordPress
+          </Button>
+          <Button
+            size="sm"
+            variant="secondary"
+            disabled={busy}
+            onClick={() => void downloadRemoteToStorage()}
+          >
+            <HardDriveDownload className="h-4 w-4" />
+            Pobierz do Storage
+          </Button>
+          <Button size="sm" disabled={busy} onClick={startCreate}>
+            <Plus className="h-4 w-4" />
+            Dodaj zdjęcie
+          </Button>
+        </div>
       </div>
 
       {message ? <p className="mt-4 text-sm text-gold">{message}</p> : null}
@@ -315,6 +432,7 @@ export function AdminGalleryPanel() {
               <img
                 src={draft.previewSrc}
                 alt=""
+                referrerPolicy="no-referrer"
                 className="mt-3 max-h-56 w-full max-w-sm rounded-xl border border-white/10 object-cover"
               />
             ) : null}
@@ -350,6 +468,7 @@ export function AdminGalleryPanel() {
                 <img
                   src={draft.beforePreview}
                   alt=""
+                  referrerPolicy="no-referrer"
                   className="mt-3 max-h-40 w-full rounded-xl border border-white/10 object-cover"
                 />
               ) : null}
@@ -404,6 +523,7 @@ export function AdminGalleryPanel() {
                 <img
                   src={draft.afterPreview}
                   alt=""
+                  referrerPolicy="no-referrer"
                   className="mt-3 max-h-40 w-full rounded-xl border border-white/10 object-cover"
                 />
               ) : null}
@@ -458,6 +578,7 @@ export function AdminGalleryPanel() {
               <img
                 src={image.src}
                 alt={image.alt}
+                referrerPolicy="no-referrer"
                 className="h-full w-full object-cover"
               />
               {image.featuredOnHome ? (
@@ -474,6 +595,13 @@ export function AdminGalleryPanel() {
                 <p className="text-xs text-muted">
                   kolejność {image.sortOrder}
                   {image.beforeSrc ? " · przed/po" : ""}
+                  {image.id.startsWith("wp-") ? " · WordPress" : ""}
+                  {image.storagePaths.length > 0
+                    ? " · Storage"
+                    : /^https?:\/\//i.test(image.src) &&
+                        !/firebasestorage/i.test(image.src)
+                      ? " · remote"
+                      : ""}
                 </p>
               </div>
               <div className="flex shrink-0 gap-1">

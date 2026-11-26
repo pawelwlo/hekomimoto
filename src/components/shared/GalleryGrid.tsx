@@ -88,6 +88,7 @@ export function GalleryGrid({ items: allItems }: GalleryGridProps) {
                   className="object-cover"
                   sizes="(max-width: 768px) 100vw, 33vw"
                   loading="lazy"
+                  referrerPolicy="no-referrer"
                 />
               </div>
             </button>
@@ -128,6 +129,7 @@ export function GalleryGrid({ items: allItems }: GalleryGridProps) {
                   className="object-contain bg-black"
                   sizes="100vw"
                   priority
+                  referrerPolicy="no-referrer"
                 />
               </div>
             )}

@@ -5,6 +5,8 @@ import {
   createGalleryImage,
   deleteGalleryImage,
   ensureGallerySeeded,
+  importWordpressGalleryImages,
+  mirrorRemoteGalleryImagesToStorage,
   setGalleryImageFeatured,
   updateGalleryImage,
 } from "@/lib/gallery/store";
@@ -51,6 +53,29 @@ export async function POST(request: Request) {
   }
 
   try {
+    const contentType = request.headers.get("content-type") ?? "";
+
+    if (contentType.includes("application/json")) {
+      const body = (await request.json().catch(() => null)) as {
+        action?: string;
+        limit?: number;
+      } | null;
+
+      if (body?.action === "importWordpress") {
+        const result = await importWordpressGalleryImages({ download: false });
+        return NextResponse.json({ ok: true, ...result });
+      }
+
+      if (body?.action === "mirrorRemote") {
+        const result = await mirrorRemoteGalleryImagesToStorage({
+          limit: body.limit,
+        });
+        return NextResponse.json({ ok: true, ...result });
+      }
+
+      return NextResponse.json({ error: "Unknown action." }, { status: 400 });
+    }
+
     const form = await request.formData();
     const file = asFile(form.get("file"));
     if (!file) {

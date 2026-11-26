@@ -101,7 +101,31 @@ function toGalleryItem(image: GalleryImage): GalleryItem {
   };
 }
 
-/** Public gallery: Firestore (admin-managed), falling back to local files. */
+function normalizeSrc(src: string) {
+  try {
+    const url = new URL(src, "https://hekomimoto.com");
+    return `${url.origin}${url.pathname}`.replace(/\/$/, "");
+  } catch {
+    return src.split("?")[0] ?? src;
+  }
+}
+
+/** Prefer managed/local items, then append WordPress images that aren't duplicates. */
+function mergeGalleryItems(
+  primary: GalleryItem[],
+  previous: GalleryItem[],
+): GalleryItem[] {
+  const seen = new Set(primary.map((item) => normalizeSrc(item.src)));
+  const extras = previous.filter((item) => {
+    const key = normalizeSrc(item.src);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  return [...primary, ...extras];
+}
+
+/** Public gallery: admin-managed Firestore list (includes imported WordPress photos). */
 export async function getGalleryItems(): Promise<GalleryItem[]> {
   noStore();
   try {
@@ -109,9 +133,17 @@ export async function getGalleryItems(): Promise<GalleryItem[]> {
     const images = await listGalleryImages();
     if (images.length > 0) return images.map(toGalleryItem);
   } catch (error) {
-    console.error("[gallery] Firestore list failed, using local fallback", error);
+    console.error("[gallery] Firestore list failed, using local+WP fallback", error);
   }
-  return localGalleryItems;
+
+  // Before first admin sync — show local files plus live WordPress media.
+  const wordpress = await import("@/lib/wordpress")
+    .then((m) => m.fetchWpGalleryItems())
+    .catch((error) => {
+      console.error("[gallery] WordPress fetch failed", error);
+      return [] as GalleryItem[];
+    });
+  return mergeGalleryItems(localGalleryItems, wordpress);
 }
 
 /** Homepage featured strip — admin-marked images (max 4). */
