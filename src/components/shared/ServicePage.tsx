@@ -4,7 +4,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CTASection } from "@/components/shared/CTASection";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import Image from "next/image";
-import { fetchWpGalleryItems } from "@/lib/wordpress";
+import { getGalleryItems } from "@/content/gallery";
 import type { ServiceKey } from "@/types";
 
 const benefitKeys = ["paint", "fast", "cost"] as const;
@@ -18,8 +18,7 @@ export async function ServicePageContent({ serviceKey }: ServicePageProps) {
   const tWhy = await getTranslations("whyUs");
   const tProcess = await getTranslations("process");
   const tPages = await getTranslations("servicePages");
-  const galleryItems = await fetchWpGalleryItems();
-  const sample = galleryItems[0];
+  const sample = (await getGalleryItems())[0];
   const isMobile = serviceKey === "mobile";
 
   return (

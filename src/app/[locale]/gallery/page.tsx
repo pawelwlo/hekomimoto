@@ -3,8 +3,10 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GalleryGrid } from "@/components/shared/GalleryGrid";
 import { CTASection } from "@/components/shared/CTASection";
 import { buildPageMetadata } from "@/lib/seo";
-import { fetchWpGalleryItems } from "@/lib/wordpress";
+import { getGalleryItems } from "@/content/gallery";
 import type { Locale } from "@/i18n/routing";
+
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -28,7 +30,7 @@ export default async function GalleryPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("galleryPage");
-  const items = await fetchWpGalleryItems();
+  const items = await getGalleryItems();
 
   return (
     <>

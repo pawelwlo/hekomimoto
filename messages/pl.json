@@ -83,7 +83,7 @@
   },
   "cookies": {
     "title": "Pliki cookies",
-    "description": "Używamy plików cookies, aby strona działała poprawnie oraz — za Twoją zgodą — do analizy ruchu (Firebase Analytics). Możesz zaakceptować lub odrzucić cookies analityczne.",
+    "description": "Używamy plików cookies, aby strona działała poprawnie oraz — za Twoją zgodą — do analizy ruchu i remarketingu (Google Tag Manager / Analytics). Możesz zaakceptować lub odrzucić cookies marketingowe i analityczne.",
     "accept": "Akceptuję",
     "decline": "Odrzuć"
   },

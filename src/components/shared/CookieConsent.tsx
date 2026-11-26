@@ -8,6 +8,7 @@ import {
   setCookieConsent,
   type CookieConsent as ConsentValue,
 } from "@/lib/cookies";
+import { updateGtmConsent } from "@/lib/gtm";
 
 export function CookieConsent() {
   const t = useTranslations("cookies");
@@ -19,6 +20,7 @@ export function CookieConsent() {
 
   function choose(value: ConsentValue) {
     setCookieConsent(value);
+    updateGtmConsent(value === "accepted");
     setVisible(false);
   }
 

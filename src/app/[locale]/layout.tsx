@@ -5,39 +5,44 @@ import localFont from "next/font/local";
 import { Outfit, Montserrat } from "next/font/google";
 import { routing } from "@/i18n/routing";
 import { QuoteWidgetProvider } from "@/components/providers/QuoteWidgetProvider";
+import { DeferredChrome } from "@/components/providers/DeferredChrome";
+import {
+  GoogleTagManagerHead,
+  GoogleTagManagerNoscript,
+} from "@/components/providers/GoogleTagManager";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileStickyBar } from "@/components/layout/MobileStickyBar";
-import { FloatingQuoteWidget } from "@/components/shared/FloatingQuoteWidget";
-import { FirebaseAnalytics } from "@/components/providers/FirebaseAnalytics";
-import { CookieConsent } from "@/components/shared/CookieConsent";
 import { localBusinessJsonLd } from "@/lib/schema";
 import { siteConfig } from "@/content/site";
 import "../globals.css";
 
-/** Usuzi Regular — same cut as the Iconian/DaFont preview (native vectors, no synth slant) */
+/** Usuzi Italic — native italic cut (not synthetic slant) */
 const usuzi = localFont({
   src: [
     {
-      path: "../../fonts/usuzi/usuzi.ttf",
+      path: "../../fonts/usuzi/usuziital.ttf",
       weight: "400",
-      style: "normal",
+      style: "italic",
     },
   ],
   variable: "--font-usuzi",
   display: "swap",
+  preload: false,
 });
 
 const outfit = Outfit({
   subsets: ["latin", "latin-ext"],
   variable: "--font-outfit",
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
 const montserrat = Montserrat({
   subsets: ["latin", "latin-ext"],
   variable: "--font-montserrat",
   display: "swap",
+  weight: ["600", "700"],
 });
 
 export function generateStaticParams() {
@@ -65,6 +70,7 @@ export default async function LocaleLayout({
       className={`${usuzi.variable} ${outfit.variable} ${montserrat.variable}`}
     >
       <head>
+        <GoogleTagManagerHead />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -73,6 +79,7 @@ export default async function LocaleLayout({
         />
       </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
+        <GoogleTagManagerNoscript />
         <NextIntlClientProvider messages={messages}>
           <QuoteWidgetProvider>
             <a href="#main" className="skip-link">
@@ -82,9 +89,7 @@ export default async function LocaleLayout({
             <main id="main">{children}</main>
             <Footer />
             <MobileStickyBar />
-            <FloatingQuoteWidget />
-            <CookieConsent />
-            <FirebaseAnalytics />
+            <DeferredChrome />
             <div className="sr-only" aria-hidden>
               {siteConfig.phone} · {siteConfig.email}
             </div>

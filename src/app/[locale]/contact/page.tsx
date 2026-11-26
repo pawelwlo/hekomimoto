@@ -93,16 +93,12 @@ export default async function ContactPage({
                     {tFooter("weekdays")}: {siteConfig.hours.weekdays}
                   </li>
                   <li>
-                    {tFooter("saturday")}: {siteConfig.hours.saturday}
+                    {tFooter("saturday")}: {tFooter("closed")}
                   </li>
                   <li>
                     {tFooter("sunday")}: {tFooter("closed")}
                   </li>
                 </ul>
-              </GlassPanel>
-              <GlassPanel className="border-accent/30">
-                <h3 className="font-semibold text-accent">{t("emergencyTitle")}</h3>
-                <p className="mt-2 text-sm text-muted">{t("emergencyText")}</p>
               </GlassPanel>
             </div>
           </div>

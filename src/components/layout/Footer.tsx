@@ -95,7 +95,7 @@ export async function Footer() {
                 {t("weekdays")}: {siteConfig.hours.weekdays}
               </li>
               <li>
-                {t("saturday")}: {siteConfig.hours.saturday}
+                {t("saturday")}: {t("closed")}
               </li>
               <li>
                 {t("sunday")}: {t("closed")}

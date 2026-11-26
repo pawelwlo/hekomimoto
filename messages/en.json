@@ -83,7 +83,7 @@
   },
   "cookies": {
     "title": "Cookie notice",
-    "description": "We use cookies to keep the site working and — with your permission — to measure traffic (Firebase Analytics). You can accept or decline analytics cookies.",
+    "description": "We use cookies to keep the site working and — with your permission — to measure traffic and run remarketing (Google Tag Manager / Analytics). You can accept or decline marketing and analytics cookies.",
     "accept": "Accept",
     "decline": "Decline"
   },

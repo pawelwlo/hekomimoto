@@ -2,13 +2,12 @@ import { getTranslations } from "next-intl/server";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Link } from "@/i18n/navigation";
 import { FeaturedWorkGrid } from "@/components/home/FeaturedWorkGrid";
-import { fetchWpGalleryItems } from "@/lib/wordpress";
+import { getFeaturedHomeGalleryItems } from "@/content/gallery";
 
 export async function BeforeAfterSection() {
   const t = await getTranslations("beforeAfter");
   const tCta = await getTranslations("cta");
-  const galleryItems = await fetchWpGalleryItems();
-  const featured = galleryItems.slice(0, 4);
+  const featured = await getFeaturedHomeGalleryItems();
 
   return (
     <section className="bg-surface/50 py-16 md:py-24">

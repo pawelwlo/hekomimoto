@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Loader2, LogOut, Trash2 } from "lucide-react";
 import { AdminBlogPanel } from "@/components/admin/AdminBlogPanel";
+import { AdminGalleryPanel } from "@/components/admin/AdminGalleryPanel";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 import { monthMatrix, todayWarsawDate } from "@/lib/booking/time";
@@ -24,7 +25,7 @@ const SLOT_STATUS_LABELS: Record<SlotStatus, string> = {
   booked: "zarezerwowany",
 };
 
-type AdminTab = "calendar" | "blog";
+type AdminTab = "calendar" | "blog" | "gallery";
 type CalendarSubTab = "hours" | "pending" | "confirmed";
 
 const CALENDAR_SUBTABS: Array<{ id: CalendarSubTab; label: string }> = [
@@ -419,7 +420,9 @@ export function AdminPanel() {
                 : calendarTab === "pending"
                   ? "Akceptuj lub odrzucaj zgłoszenia klientów."
                   : "Zmieniaj lub odwołuj potwierdzone wizyty."
-              : "Twórz, edytuj i usuwaj wpisy na blogu."}
+              : tab === "blog"
+                ? "Twórz, edytuj i usuwaj wpisy na blogu."
+                : "Dodawaj, edytuj i usuwaj zdjęcia w galerii."}
           </p>
         </div>
         <Button variant="secondary" onClick={logout}>
@@ -461,9 +464,24 @@ export function AdminPanel() {
         >
           Blog
         </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "gallery"}
+          className={cn(
+            "rounded-lg px-4 py-2 text-sm font-semibold transition-colors",
+            tab === "gallery"
+              ? "bg-accent text-white"
+              : "text-muted hover:bg-white/5 hover:text-white",
+          )}
+          onClick={() => setTab("gallery")}
+        >
+          Galeria
+        </button>
       </div>
 
       {tab === "blog" ? <AdminBlogPanel /> : null}
+      {tab === "gallery" ? <AdminGalleryPanel /> : null}
 
       {tab === "calendar" ? (
         <>

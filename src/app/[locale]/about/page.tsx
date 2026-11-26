@@ -3,9 +3,8 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { CTASection } from "@/components/shared/CTASection";
-import { workshopImageFallback } from "@/content/gallery";
+import { getGalleryItems, workshopImageFallback } from "@/content/gallery";
 import { buildPageMetadata } from "@/lib/seo";
-import { fetchWpGalleryItems } from "@/lib/wordpress";
 import type { Locale } from "@/i18n/routing";
 
 export async function generateMetadata({
@@ -30,8 +29,8 @@ export default async function AboutPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("aboutPage");
-  const galleryItems = await fetchWpGalleryItems();
-  const workshop = galleryItems[0];
+  const galleryItems = await getGalleryItems();
+  const workshop = galleryItems[1] ?? galleryItems[0];
 
   return (
     <>

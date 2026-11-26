@@ -16,8 +16,8 @@ export const siteConfig = {
   mapsLink:
     "https://www.google.com/maps/search/?api=1&query=Ul.+Obornicka+344,+60-689+Pozna%C5%84",
   hours: {
-    weekdays: "08:00 – 18:00",
-    saturday: "09:00 – 14:00",
+    weekdays: "09:00 – 18:00",
+    saturday: "closed",
     sunday: "closed",
   },
   social: {

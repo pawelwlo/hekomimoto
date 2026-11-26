@@ -1,8 +1,11 @@
+import { unstable_noStore as noStore } from "next/cache";
+import type { GalleryImage } from "@/lib/gallery/types";
+
 export type GalleryCategory = "hail" | "parking" | "vandalism" | "classic";
 
 export type GalleryItem = {
   id: string;
-  /** Optional when images come from WordPress without damage-type taxonomies */
+  /** Optional when images come without damage-type taxonomies */
   category?: GalleryCategory;
   src: string;
   /** Higher-res URL for lightbox; falls back to src */
@@ -18,7 +21,111 @@ export type GalleryItem = {
 /** Hero background — keep local for LCP; Instagram https://www.instagram.com/p/Bzz_7fShY4A/ */
 export const heroImage = "/images/hero/home-bg.jpg";
 
-/** Fallback workshop visual if WordPress is unreachable */
-export const workshopImageFallback = "/images/gallery/ig-07.jpg";
+/** Workshop / about fallback from local galeria */
+export const workshopImageFallback = "/images/galeria/20251210_135944.jpg";
 
 export const teamImages: string[] = [];
+
+const G = "/images/galeria";
+
+/** Local gallery fallback — `public/images/galeria` */
+export const localGalleryItems: GalleryItem[] = [
+  {
+    id: "mini-rear-quarter",
+    src: `${G}/20230110_145529.jpg`,
+    beforeSrc: `${G}/20230110_100342.jpg`,
+    afterSrc: `${G}/20230110_145529.jpg`,
+    alt: "MINI — wgniecenie błotnika tylnego przed i po PDR",
+    width: 887,
+    height: 1920,
+  },
+  {
+    id: "aston-pdr-light",
+    src: `${G}/20251210_135944.jpg`,
+    alt: "Srebrny coupe w warsztacie z lampą PDR nad bagażnikiem",
+    width: 1920,
+    height: 1081,
+  },
+  {
+    id: "green-quarter-pdr",
+    src: `${G}/20251212_070334.jpg`,
+    alt: "Zielony metalik — kontrola blachy lampą PDR przy tylnym błotniku",
+    width: 1081,
+    height: 1920,
+  },
+  {
+    id: "volvo-red-door-1",
+    src: `${G}/20260119_134245.jpg`,
+    alt: "Czerwone Volvo — detal drzwi po usuwaniu wgnieceń",
+    width: 1081,
+    height: 1920,
+  },
+  {
+    id: "volvo-red-door-2",
+    src: `${G}/20260119_140242.jpg`,
+    alt: "Czerwone Volvo — gładka powierzchnia drzwi po PDR",
+    width: 1081,
+    height: 1920,
+  },
+  {
+    id: "ferrari-lift",
+    src: `${G}/20260918_095238.jpg`,
+    alt: "Czerwone Ferrari na podnośniku w warsztacie Hekomimoto",
+    width: 1440,
+    height: 1920,
+  },
+  {
+    id: "red-dent-measure",
+    src: `${G}/44902.jpg`,
+    alt: "Czerwona karoseria — lokalne wgniecenia z miarką Autoonline",
+    width: 1440,
+    height: 1920,
+  },
+  {
+    id: "red-panel-waves",
+    src: `${G}/44903.jpg`,
+    alt: "Czerwona blacha — pofalowania widoczne w odbiciu lampy",
+    width: 1200,
+    height: 1600,
+  },
+];
+
+function toGalleryItem(image: GalleryImage): GalleryItem {
+  return {
+    id: image.id,
+    src: image.src,
+    fullSrc: image.fullSrc ?? undefined,
+    beforeSrc: image.beforeSrc ?? undefined,
+    afterSrc: image.afterSrc ?? undefined,
+    alt: image.alt,
+  };
+}
+
+/** Public gallery: Firestore (admin-managed), falling back to local files. */
+export async function getGalleryItems(): Promise<GalleryItem[]> {
+  noStore();
+  try {
+    const { listGalleryImages } = await import("@/lib/gallery/store");
+    const images = await listGalleryImages();
+    if (images.length > 0) return images.map(toGalleryItem);
+  } catch (error) {
+    console.error("[gallery] Firestore list failed, using local fallback", error);
+  }
+  return localGalleryItems;
+}
+
+/** Homepage featured strip — admin-marked images (max 4). */
+export async function getFeaturedHomeGalleryItems(): Promise<GalleryItem[]> {
+  noStore();
+  try {
+    const { listFeaturedHomeImages } = await import("@/lib/gallery/store");
+    const images = await listFeaturedHomeImages();
+    if (images.length > 0) return images.map(toGalleryItem);
+  } catch (error) {
+    console.error(
+      "[gallery] featured list failed, using local fallback",
+      error,
+    );
+  }
+  return localGalleryItems.slice(0, 4);
+}

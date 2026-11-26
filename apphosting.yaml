@@ -6,7 +6,8 @@ runConfig:
   concurrency: 80
   cpu: 1
   memoryMiB: 512
-  minInstances: 0
+  # Keep one warm instance so mobile LCP isn't hurt by cold starts.
+  minInstances: 1
   maxInstances: 10
 
 env:

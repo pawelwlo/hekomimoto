@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { setRequestLocale } from "next-intl/server";
 import { getTranslations } from "next-intl/server";
 import { Hero } from "@/components/home/Hero";
@@ -24,6 +25,24 @@ export async function generateMetadata({
   });
 }
 
+function FeaturedSkeleton() {
+  return (
+    <section className="bg-surface/50 py-16 md:py-24">
+      <div className="mx-auto max-w-7xl px-4 md:px-6">
+        <div className="mx-auto mb-10 h-10 max-w-md animate-pulse rounded bg-white/5" />
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div
+              key={i}
+              className="aspect-[4/5] animate-pulse rounded-xl bg-white/5"
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default async function HomePage({
   params,
 }: {
@@ -37,7 +56,9 @@ export default async function HomePage({
       <Hero />
       <ServicesSection />
       <WhyUs />
-      <BeforeAfterSection />
+      <Suspense fallback={<FeaturedSkeleton />}>
+        <BeforeAfterSection />
+      </Suspense>
       <ProcessSection />
       <FAQTeaser />
       <CTASection />
