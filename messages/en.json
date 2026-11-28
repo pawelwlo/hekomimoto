@@ -109,7 +109,7 @@
   },
   "hero": {
     "headline": "Professional dent repair with the <gold>PDR</gold> method",
-    "subheadline": "PDR is dent repair <gold>without repainting</gold>. We preserve original paint, vehicle value and your time.",
+    "subheadline": "PDR is dent repair <gold>without repainting</gold>. We preserve original paint and vehicle value. We save your time.",
     "badge": "Hekomimoto · Poznań",
     "imageAlt": "Hekomimoto workshop in Poznań — paintless dent repair (PDR)"
   },
@@ -261,18 +261,18 @@
       },
       "3": {
         "q": "How does a photo quote work?",
-        "a": "Send a few clear photos (close-up and wider shots) via the form or WhatsApp. We reply with an estimate and proposed slot."
+        "a": "Send a few clear photos (close-up and wider shots) via the form or WhatsApp. In reply we send an estimate and a proposed repair date,"
       },
       "4": {
         "q": "How long does a repair take?",
-        "a": "A single parking dent often takes hours. Heavy hail may need 1–3 days. We confirm timing with your quote."
+        "a": "Repairing a single parking dent can take as little as half an hour. Heavy hail may need 1-3 days of work. We confirm timing with your quote."
       },
       "5": {
         "q": "Do you work with insurers?",
         "a": "Yes — we help with hail claims and provide documentation insurers typically require."
       },
       "6": {
-        "q": "Do you offer mobile service?",
+        "q": "Do you travel to the customer?",
         "a": "Yes — mobile PDR across Poznań and surrounding areas. Details are confirmed with your quote."
       }
     }
@@ -317,7 +317,7 @@
   },
   "contactPage": {
     "title": "Contact",
-    "subtitle": "Write, call or send photos — we reply quickly.",
+    "subtitle": "Write, call or send photos - we’ll reply as soon as possible.",
     "formTitle": "Contact form",
     "phoneTitle": "Phone",
     "emailTitle": "Email",

@@ -109,7 +109,7 @@
   },
   "hero": {
     "headline": "Profesjonalne usuwanie wgnieceń metodą <gold>PDR</gold>",
-    "subheadline": "PDR to naprawa wgnieceń <gold>bez lakierowania</gold>. Zachowujemy oryginalny lakier, wartość auta i Twój czas.",
+    "subheadline": "PDR to naprawa wgnieceń <gold>bez lakierowania</gold>. Zachowujemy oryginalny lakier i wartość auta. Oszczędzamy Twój czas.",
     "badge": "Hekomimoto · Poznań",
     "imageAlt": "Warsztat Hekomimoto w Poznaniu — usuwanie wgnieceń metodą PDR"
   },
@@ -261,18 +261,18 @@
       },
       "3": {
         "q": "Jak wygląda wycena ze zdjęć?",
-        "a": "Wystarczy kilka wyraźnych zdjęć uszkodzeń (z bliska i z dystansu). Przesyłasz je formularzem lub WhatsAppem — odpisujemy z wyceną i propozycją terminu."
+        "a": "Wystarczy kilka wyraźnych zdjęć uszkodzeń (z bliska i z dystansu). Przesyłasz je formularzem lub WhatsAppem — w odpowiedzi przesyłamy wycenę i propozycję terminu naprawy,"
       },
       "4": {
         "q": "Ile trwa naprawa?",
-        "a": "Pojedyncze wgniecenie parkingowe często zajmuje godziny. Intensywne gradobicie może wymagać 1–3 dni. Dokładny czas podajemy przy wycenie."
+        "a": "Naprawa pojedynczego wgniecenia parkingowego może zająć zaledwie pół godziny. Intensywne gradobicie może wymagać 1-3 dni pracy. Dokładny czas podajemy przy wycenie."
       },
       "5": {
         "q": "Czy pracujecie z ubezpieczalniami?",
         "a": "Tak — pomagamy w procesie zgłoszenia szkody gradowej i przygotowujemy dokumentację potrzebną ubezpieczycielowi."
       },
       "6": {
-        "q": "Czy oferujecie dojazd?",
+        "q": "Czy dojeżdżacie do klienta?",
         "a": "Tak, świadczymy mobilne usługi PDR na terenie Poznania i okolic — szczegóły ustalimy przy wycenie."
       }
     }
@@ -317,7 +317,7 @@
   },
   "contactPage": {
     "title": "Kontakt",
-    "subtitle": "Napisz, zadzwoń lub wyślij zdjęcia — odpowiadamy szybko.",
+    "subtitle": "Napisz, zadzwoń lub wyślij zdjęcia - odpowiemy najszybciej jak to możliwe.",
     "formTitle": "Formularz kontaktowy",
     "phoneTitle": "Telefon",
     "emailTitle": "E-mail",
