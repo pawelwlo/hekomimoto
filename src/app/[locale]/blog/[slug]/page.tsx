@@ -99,7 +99,7 @@ export default async function BlogPostPage({
           <div
             className="blog-content mt-10"
             dangerouslySetInnerHTML={{
-              __html: prepareBlogHtml(post.contentHtml),
+              __html: prepareBlogHtml(post.contentHtml, post.excerpt),
             }}
           />
         </div>

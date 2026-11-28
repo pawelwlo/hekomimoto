@@ -45,11 +45,11 @@ export const vandalismHeroPair = {
 /** Before/after pair used on the parking-dents service hero */
 export const parkingHeroPair = {
   before: {
-    src: `${G}/20260119_140242.jpg`,
+    src: `${G}/20260119_134245.jpg`,
     alt: "Czerwone Volvo — wgniecenie drzwi przed PDR",
   },
   after: {
-    src: `${G}/20260119_134245.jpg`,
+    src: `${G}/20260119_140242.jpg`,
     alt: "Czerwone Volvo — drzwi po usunięciu wgniecenia PDR",
   },
 } as const;
@@ -119,9 +119,15 @@ export const localGalleryItems: GalleryItem[] = [
     id: "red-hail-panel",
     category: "hail",
     src: hailHeroPair.before.src,
-    beforeSrc: hailHeroPair.before.src,
-    afterSrc: hailHeroPair.after.src,
     alt: "Czerwona karoseria — wgniecenia po gradobiciu",
+    width: 1440,
+    height: 1920,
+  },
+  {
+    id: "red-hail-panel-detail",
+    category: "hail",
+    src: hailHeroPair.after.src,
+    alt: hailHeroPair.after.alt,
     width: 1440,
     height: 1920,
   },

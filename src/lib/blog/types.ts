@@ -25,4 +25,6 @@ export type BlogPostInput = {
   coverImageUrl?: string | null;
   status?: BlogPostStatus;
   publishedAt?: string | null;
+  /** Newly uploaded Storage paths to track for cleanup on delete */
+  appendStoragePaths?: string[];
 };

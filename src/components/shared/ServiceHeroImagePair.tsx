@@ -8,7 +8,8 @@ import { X } from "lucide-react";
 export type HeroThumb = {
   src: string;
   alt: string;
-  label: string;
+  /** Optional caption (e.g. Przed / Po). Omitted when not a before/after pair. */
+  label?: string;
 };
 
 type ServiceHeroImagePairProps = {
@@ -52,9 +53,11 @@ export function ServiceHeroImagePair({ images }: ServiceHeroImagePairProps) {
               className="object-cover transition duration-300 group-hover:scale-[1.03]"
               sizes="(max-width: 640px) 45vw, 220px"
             />
-            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-2.5 pb-2.5 pt-8 text-xs font-semibold uppercase tracking-wide text-white">
-              {image.label}
-            </span>
+            {image.label ? (
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-2.5 pb-2.5 pt-8 text-xs font-semibold uppercase tracking-wide text-white">
+                {image.label}
+              </span>
+            ) : null}
           </button>
         ))}
       </div>
@@ -75,8 +78,7 @@ export function ServiceHeroImagePair({ images }: ServiceHeroImagePairProps) {
         >
           <div className="mb-3 flex items-center justify-between gap-3">
             <p id={titleId} className="text-sm font-medium text-white">
-              {active?.label}
-              {active?.alt ? ` · ${active.alt}` : ""}
+              {[active?.label, active?.alt].filter(Boolean).join(" · ")}
             </p>
             <button
               ref={closeRef}

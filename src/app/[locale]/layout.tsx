@@ -3,6 +3,7 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import localFont from "next/font/local";
 import { Outfit, Montserrat } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { routing } from "@/i18n/routing";
 import { QuoteWidgetProvider } from "@/components/providers/QuoteWidgetProvider";
 import { DeferredChrome } from "@/components/providers/DeferredChrome";
@@ -90,6 +91,7 @@ export default async function LocaleLayout({
             <Footer />
             <MobileStickyBar />
             <DeferredChrome />
+            <Analytics />
             <div className="sr-only" aria-hidden>
               {siteConfig.phone} · {siteConfig.email}
             </div>

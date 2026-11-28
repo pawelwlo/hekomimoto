@@ -1,13 +1,24 @@
 import { randomUUID } from "crypto";
 import { getAdminDb } from "@/lib/firebase-admin";
-import { sanitizeBlogHtml, slugify, stripHtml } from "@/lib/blog/sanitize";
+import {
+  decodeHtmlEntities,
+  sanitizeBlogHtml,
+  slugify,
+  stripHtml,
+  stripLegacyWorkshopAddress,
+} from "@/lib/blog/sanitize";
 import type { BlogPost, BlogPostInput, BlogPostStatus } from "@/lib/blog/types";
 import {
   deleteStoragePaths,
   mediaUrlRewriteVariants,
   mirrorRemoteImageToStorage,
   normalizeRemoteMediaUrl,
+  uploadFileToStorage,
 } from "@/lib/storage-mirror";
+
+export async function uploadBlogImage(file: File) {
+  return uploadFileToStorage(file, "blog/uploads");
+}
 
 const POSTS = "blogPosts";
 
@@ -19,9 +30,11 @@ function asPost(id: string, data: Record<string, unknown>): BlogPost {
   return {
     id,
     slug: String(data.slug ?? ""),
-    title: String(data.title ?? ""),
-    excerpt: String(data.excerpt ?? ""),
-    contentHtml: String(data.contentHtml ?? ""),
+    title: decodeHtmlEntities(String(data.title ?? "")),
+    excerpt: stripLegacyWorkshopAddress(
+      decodeHtmlEntities(String(data.excerpt ?? "")),
+    ),
+    contentHtml: stripLegacyWorkshopAddress(String(data.contentHtml ?? "")),
     coverImageUrl: data.coverImageUrl ? String(data.coverImageUrl) : null,
     status: (data.status as BlogPostStatus) === "draft" ? "draft" : "published",
     publishedAt: data.publishedAt ? String(data.publishedAt) : null,
@@ -248,7 +261,7 @@ export async function createBlogPost(input: BlogPostInput & { wpId?: number | nu
     createdAt: now,
     updatedAt: now,
     wpId: input.wpId ?? null,
-    storagePaths: [],
+    storagePaths: [...(input.appendStoragePaths ?? [])],
   };
 
   const db = getAdminDb();
@@ -287,6 +300,13 @@ export async function updateBlogPost(id: string, input: BlogPostInput) {
       ? input.publishedAt || existing.publishedAt || now
       : existing.publishedAt;
 
+  const storagePaths = [
+    ...existing.storagePaths,
+    ...(input.appendStoragePaths ?? []).filter(
+      (path) => !existing.storagePaths.includes(path),
+    ),
+  ];
+
   const updated: BlogPost = {
     ...existing,
     title,
@@ -300,6 +320,7 @@ export async function updateBlogPost(id: string, input: BlogPostInput) {
     status,
     publishedAt,
     updatedAt: now,
+    storagePaths,
   };
 
   const db = getAdminDb();

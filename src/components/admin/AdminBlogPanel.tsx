@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { Loader2, Pencil, Plus, Trash2 } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ImagePlus, Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { slugify } from "@/lib/blog/sanitize";
 import type { BlogPost, BlogPostStatus } from "@/lib/blog/types";
@@ -15,6 +15,7 @@ type Draft = {
   contentHtml: string;
   coverImageUrl: string;
   status: BlogPostStatus;
+  pendingStoragePaths: string[];
 };
 
 const emptyDraft = (): Draft => ({
@@ -24,14 +25,26 @@ const emptyDraft = (): Draft => ({
   contentHtml: "",
   coverImageUrl: "",
   status: "published",
+  pendingStoragePaths: [],
 });
+
+function escapeHtmlAttr(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;");
+}
 
 export function AdminBlogPanel() {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [busy, setBusy] = useState(false);
+  const [uploading, setUploading] = useState<"content" | "cover" | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const contentRef = useRef<HTMLTextAreaElement>(null);
+  const contentFileRef = useRef<HTMLInputElement>(null);
+  const coverFileRef = useRef<HTMLInputElement>(null);
 
   const refresh = useCallback(async () => {
     const res = await fetch("/api/admin/posts");
@@ -67,6 +80,7 @@ export function AdminBlogPanel() {
         contentHtml: draft.contentHtml,
         coverImageUrl: draft.coverImageUrl.trim() || null,
         status: draft.status,
+        appendStoragePaths: draft.pendingStoragePaths,
       };
 
       const res = await fetch("/api/admin/posts", {
@@ -118,7 +132,88 @@ export function AdminBlogPanel() {
       contentHtml: post.contentHtml,
       coverImageUrl: post.coverImageUrl ?? "",
       status: post.status,
+      pendingStoragePaths: [],
     });
+  }
+
+  async function uploadImage(file: File) {
+    const form = new FormData();
+    form.append("file", file);
+    const res = await fetch("/api/admin/posts/upload", {
+      method: "POST",
+      body: form,
+    });
+    const data = (await res.json()) as {
+      error?: string;
+      url?: string;
+      path?: string;
+    };
+    if (!res.ok || !data.url || !data.path) {
+      throw new Error(data.error ?? "Upload nie powiódł się.");
+    }
+    return { url: data.url, path: data.path };
+  }
+
+  async function onContentImagePick(fileList: FileList | null) {
+    const file = fileList?.[0];
+    if (!file || !draft) return;
+    setUploading("content");
+    setMessage(null);
+    try {
+      const uploaded = await uploadImage(file);
+      const alt = escapeHtmlAttr(file.name.replace(/\.[^.]+$/, "") || "zdjęcie");
+      const snippet = `\n<p><img src="${escapeHtmlAttr(uploaded.url)}" alt="${alt}" /></p>\n`;
+      const el = contentRef.current;
+      setDraft((d) => {
+        if (!d) return d;
+        const value = d.contentHtml;
+        const start = el?.selectionStart ?? value.length;
+        const end = el?.selectionEnd ?? start;
+        const next = value.slice(0, start) + snippet + value.slice(end);
+        requestAnimationFrame(() => {
+          if (!el) return;
+          const cursor = start + snippet.length;
+          el.focus();
+          el.setSelectionRange(cursor, cursor);
+        });
+        return {
+          ...d,
+          contentHtml: next,
+          pendingStoragePaths: [...d.pendingStoragePaths, uploaded.path],
+        };
+      });
+      setMessage("Zdjęcie dodane do treści.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Upload nie powiódł się.");
+    } finally {
+      setUploading(null);
+      if (contentFileRef.current) contentFileRef.current.value = "";
+    }
+  }
+
+  async function onCoverImagePick(fileList: FileList | null) {
+    const file = fileList?.[0];
+    if (!file || !draft) return;
+    setUploading("cover");
+    setMessage(null);
+    try {
+      const uploaded = await uploadImage(file);
+      setDraft((d) =>
+        d
+          ? {
+              ...d,
+              coverImageUrl: uploaded.url,
+              pendingStoragePaths: [...d.pendingStoragePaths, uploaded.path],
+            }
+          : d,
+      );
+      setMessage("Okładka ustawiona ze zdjęcia.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Upload nie powiódł się.");
+    } finally {
+      setUploading(null);
+      if (coverFileRef.current) coverFileRef.current.value = "";
+    }
   }
 
   const remotePostCount = useMemo(() => {
@@ -235,21 +330,12 @@ export function AdminBlogPanel() {
                     ? {
                         ...d,
                         title,
+                        // Keep existing URL when editing; generate from title for new posts
                         slug: d.id ? d.slug : slugify(title),
                       }
                     : d,
                 );
               }}
-              className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white outline-none focus:border-accent"
-            />
-          </label>
-          <label className="block text-sm">
-            <span className="mb-1.5 block text-muted">Slug (URL)</span>
-            <input
-              value={draft.slug}
-              onChange={(e) =>
-                setDraft((d) => (d ? { ...d, slug: e.target.value } : d))
-              }
               className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white outline-none focus:border-accent"
             />
           </label>
@@ -264,11 +350,37 @@ export function AdminBlogPanel() {
               className="w-full resize-y rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white outline-none focus:border-accent"
             />
           </label>
-          <label className="block text-sm">
-            <span className="mb-1.5 block text-muted">
-              Treść (HTML — możesz wkleić z WordPress)
-            </span>
+          <div className="block text-sm">
+            <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+              <span className="text-muted">
+                Treść (HTML — możesz wkleić z WordPress)
+              </span>
+              <div>
+                <input
+                  ref={contentFileRef}
+                  type="file"
+                  accept="image/*"
+                  className="sr-only"
+                  onChange={(e) => void onContentImagePick(e.target.files)}
+                />
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="secondary"
+                  disabled={busy || uploading !== null}
+                  onClick={() => contentFileRef.current?.click()}
+                >
+                  {uploading === "content" ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <ImagePlus className="h-4 w-4" />
+                  )}
+                  Dodaj zdjęcie z dysku
+                </Button>
+              </div>
+            </div>
             <textarea
+              ref={contentRef}
               rows={12}
               value={draft.contentHtml}
               onChange={(e) =>
@@ -278,22 +390,54 @@ export function AdminBlogPanel() {
               }
               className="w-full resize-y rounded-lg border border-white/10 bg-white/5 px-3 py-2 font-mono text-sm text-white outline-none focus:border-accent"
             />
-          </label>
-          <label className="block text-sm">
+          </div>
+          <div className="block text-sm">
             <span className="mb-1.5 block text-muted">
-              Okładka (URL obrazka)
+              Okładka (URL lub upload z dysku)
             </span>
-            <input
-              value={draft.coverImageUrl}
-              onChange={(e) =>
-                setDraft((d) =>
-                  d ? { ...d, coverImageUrl: e.target.value } : d,
-                )
-              }
-              className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white outline-none focus:border-accent"
-              placeholder="https://…"
-            />
-          </label>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <input
+                value={draft.coverImageUrl}
+                onChange={(e) =>
+                  setDraft((d) =>
+                    d ? { ...d, coverImageUrl: e.target.value } : d,
+                  )
+                }
+                className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white outline-none focus:border-accent"
+                placeholder="https://…"
+              />
+              <input
+                ref={coverFileRef}
+                type="file"
+                accept="image/*"
+                className="sr-only"
+                onChange={(e) => void onCoverImagePick(e.target.files)}
+              />
+              <Button
+                type="button"
+                size="sm"
+                variant="secondary"
+                className="shrink-0"
+                disabled={busy || uploading !== null}
+                onClick={() => coverFileRef.current?.click()}
+              >
+                {uploading === "cover" ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <ImagePlus className="h-4 w-4" />
+                )}
+                Z dysku
+              </Button>
+            </div>
+            {draft.coverImageUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element -- admin cover preview
+              <img
+                src={draft.coverImageUrl}
+                alt=""
+                className="mt-3 max-h-40 w-full max-w-xs rounded-xl border border-white/10 object-cover"
+              />
+            ) : null}
+          </div>
           <label className="block text-sm">
             <span className="mb-1.5 block text-muted">Status</span>
             <select

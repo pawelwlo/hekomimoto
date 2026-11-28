@@ -148,7 +148,7 @@
     "parking": {
       "title": "Wgniecenia parkingowe",
       "short": "Szybka naprawa wgnieceń powstałych po incydentach parkingowych.",
-      "description": "Szybka naprawa — wgniecenia usuwane są nawet od 30 minut do kilku godzin. Otwarte drzwi sąsiada, wózek sklepowy czy słupek naprawiamy sprawnie, bez wizyty w tradycyjnej blacharce."
+      "description": "Wgniecenia usuwane są w czasie od 30 minut do kilku godzin. Uszkodzenia spowodowane otwarciem drzwi sąsiedniego auta, uderzeniem słupka parkingowego lub wózka sklepowego nie będą wymagały wizyty w zakładzie blacharskim."
     },
     "vandalism": {
       "title": "Akty wandalizmu",
@@ -168,8 +168,8 @@
     "mobile": {
       "title": "Mobilne usługi PDR",
       "short": "Skontaktuj się z nami, aby umówić naprawę.",
-      "description": "Współpracujemy z salonami samochodowymi, studiami detailingowymi oraz z flotami. Jeśli jesteś zainteresowany stałą współpracą lub masz pojedyncze zlecenie — zapraszamy do kontaktu.",
-      "roomNote": "Naprawa mobilna nie może zostać przeprowadzona na zewnątrz. Konieczne jest zapewnienie ogrzewanego pomieszczenia z odpowiednią ilością miejsca."
+      "description": "Współpracujemy z salonami samochodowymi, studiami detailingowymi oraz flotami. Jeśli masz pojedyncze wgniecenie lub jesteś zainteresowany stałą współpracą - zapraszamy do kontaktu.",
+      "roomNote": "Naprawa mobilna nie może zostać przeprowadzona na świeżym powietrzu. Konieczne jest zapewnienie ogrzewanego pomieszczenia z odpowiednią ilością miejsca."
     },
     "benefitsTitle": "Korzyści",
     "processTitle": "Jak przebiega naprawa",
@@ -199,7 +199,7 @@
   },
   "beforeAfter": {
     "title": "Nasze realizacje",
-    "subtitle": "Wybrane prace z warsztatu Hekomimoto — pełna galeria na Instagramie i poniżej.",
+    "subtitle": "Wybrane prace z warsztatu Hekomimoto, pełna galeria na Instagramie i poniżej.",
     "before": "Przed",
     "after": "Po",
     "drag": "Przeciągnij, aby porównać"
@@ -209,8 +209,8 @@
     "subtitle": "Od wyceny do odbioru auta — jasno i bez zbędnych formalności.",
     "steps": {
       "1": {
-        "title": "Zadzwoń i umów wycenę",
-        "text": "Zadzwoń i umów się na wycenę uszkodzeń."
+        "title": "Kontakt w celu zamówienia wyceny",
+        "text": "W celu zamówienia wyceny skontaktuj się z nami telefonicznie, bądź skorzystaj z formularza na stronie."
       },
       "2": {
         "title": "Wycena i decyzja",
@@ -278,9 +278,9 @@
     }
   },
   "finalCta": {
-    "title": "Gotowy na darmową wycenę?",
-    "subtitle": "Wyślij zdjęcia uszkodzeń — odpiszemy zwykle tego samego dnia. Albo zadzwoń i umów termin.",
-    "emergency": "Pilna sprawa? Zadzwoń teraz — jesteśmy dostępni w godzinach otwarcia."
+    "title": "Zamów darmową wycenę",
+    "subtitle": "Wyślij zdjęcia uszkodzeń, odpiszemy najszybciej jak to możliwe. Albo skontaktuj się z nami telefonicznie.",
+    "emergency": "Pilna sprawa? Zadzwoń - jesteśmy dostępni w godzinach otwarcia."
   },
   "galleryPage": {
     "title": "Galeria realizacji",
@@ -304,9 +304,9 @@
   },
   "aboutPage": {
     "title": "O Hekomimoto",
-    "subtitle": "Specjaliści od usuwania wgnieceń w Poznaniu — precyzja, transparentność, efekt premium.",
+    "subtitle": "Specjaliści od usuwania wgnieceń w Poznaniu - precyzja, profesjonalizm i ponad 10 lat doświadczenia,",
     "storyTitle": "Nasza historia",
-    "story": "Hekomimoto powstało z pasji do perfekcyjnej blachy i nowoczesnych metod naprawy. Specjalizujemy się w Paintless Dent Repair — technice, która chroni oryginalny lakier i wartość pojazdu. Pracujemy dla klientów indywidualnych, flot i po szkodach gradowych.",
+    "story": "Hekomimoto powstało z pasji i miłości do motoryzacji. Specjalizujemy się w Paintless Dent Repair — technice, która chroni oryginalny lakier i wartość pojazdu. Naprawiamy zarówno drobne wgniecenia parkingowe jak i szkody gradowe. Pracujemy dla klientów indywidualnych, flot i salonów samochodowych.",
     "missionTitle": "Misja",
     "mission": "Dostarczać naprawy PDR na poziomie dealerskim: jasna wycena, terminowość i efekt, którego nie trzeba tłumaczyć — widać go od razu.",
     "workshopTitle": "Warsztat",

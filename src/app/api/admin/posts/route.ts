@@ -46,6 +46,7 @@ export async function POST(request: Request) {
     contentHtml?: string;
     coverImageUrl?: string | null;
     status?: "draft" | "published";
+    appendStoragePaths?: string[];
   } | null;
 
   try {
@@ -63,6 +64,7 @@ export async function POST(request: Request) {
       contentHtml: body?.contentHtml,
       coverImageUrl: body?.coverImageUrl,
       status: body?.status,
+      appendStoragePaths: body?.appendStoragePaths,
     });
     return NextResponse.json({ ok: true, post });
   } catch (error) {
@@ -87,6 +89,7 @@ export async function PATCH(request: Request) {
     contentHtml?: string;
     coverImageUrl?: string | null;
     status?: "draft" | "published";
+    appendStoragePaths?: string[];
   } | null;
 
   const id = String(body?.id ?? "");
@@ -102,6 +105,7 @@ export async function PATCH(request: Request) {
       contentHtml: body?.contentHtml,
       coverImageUrl: body?.coverImageUrl,
       status: body?.status,
+      appendStoragePaths: body?.appendStoragePaths,
     });
     return NextResponse.json({ ok: true, post });
   } catch (error) {

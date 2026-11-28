@@ -47,14 +47,6 @@ export default async function AboutPage({
               </GlassPanel>
               <GlassPanel>
                 <h2 className="font-display text-xl font-semibold text-white">
-                  {t("missionTitle")}
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  {t("mission")}
-                </p>
-              </GlassPanel>
-              <GlassPanel>
-                <h2 className="font-display text-xl font-semibold text-white">
                   {t("workshopTitle")}
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted">

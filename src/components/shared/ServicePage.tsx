@@ -56,18 +56,31 @@ export async function ServicePageContent({ serviceKey }: ServicePageProps) {
           ) : null}
           {heroPair ? (
             <ServiceHeroImagePair
-              images={[
-                {
-                  src: heroPair.before.src,
-                  alt: heroPair.before.alt,
-                  label: tBeforeAfter("before"),
-                },
-                {
-                  src: heroPair.after.src,
-                  alt: heroPair.after.alt,
-                  label: tBeforeAfter("after"),
-                },
-              ]}
+              images={
+                serviceKey === "hail"
+                  ? [
+                      {
+                        src: heroPair.before.src,
+                        alt: heroPair.before.alt,
+                      },
+                      {
+                        src: heroPair.after.src,
+                        alt: heroPair.after.alt,
+                      },
+                    ]
+                  : [
+                      {
+                        src: heroPair.before.src,
+                        alt: heroPair.before.alt,
+                        label: tBeforeAfter("before"),
+                      },
+                      {
+                        src: heroPair.after.src,
+                        alt: heroPair.after.alt,
+                        label: tBeforeAfter("after"),
+                      },
+                    ]
+              }
             />
           ) : null}
           {isMobile ? (

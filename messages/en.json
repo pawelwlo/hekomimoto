@@ -148,7 +148,7 @@
     "parking": {
       "title": "Parking dents",
       "short": "Fast repair of dents from parking incidents.",
-      "description": "Quick repair — dents are often removed in as little as 30 minutes up to a few hours. Neighbour’s door, shopping cart or bollard — without a traditional body shop visit."
+      "description": "Dents are removed in 30 minutes to a few hours. Damage from a neighbouring car door, a parking bollard or a shopping cart will not require a visit to a traditional body shop."
     },
     "vandalism": {
       "title": "Vandalism damage",
@@ -168,7 +168,7 @@
     "mobile": {
       "title": "Mobile PDR",
       "short": "Contact us to schedule a repair.",
-      "description": "We work with car dealerships, detailing studios and fleets. Whether you want ongoing cooperation or a single job — get in touch.",
+      "description": "We work with car dealerships, detailing studios and fleets. If you have a single dent or want ongoing cooperation — get in touch.",
       "roomNote": "Mobile repair cannot be done outdoors. A heated indoor space with enough room is required."
     },
     "benefitsTitle": "Benefits",
@@ -209,8 +209,8 @@
     "subtitle": "From quote to pickup — clear and straightforward.",
     "steps": {
       "1": {
-        "title": "Call and book a quote",
-        "text": "Call us and schedule a damage assessment."
+        "title": "Contact us for a quote",
+        "text": "To request a quote, call us or use the form on the website."
       },
       "2": {
         "title": "Quote and decision",
@@ -278,9 +278,9 @@
     }
   },
   "finalCta": {
-    "title": "Ready for a free quote?",
-    "subtitle": "Send damage photos — we usually reply the same day. Or call to book a slot.",
-    "emergency": "Urgent? Call now — we’re available during business hours."
+    "title": "Request a free quote",
+    "subtitle": "Send damage photos, we’ll reply as soon as possible. Or contact us by phone.",
+    "emergency": "Urgent? Call - we’re available during business hours."
   },
   "galleryPage": {
     "title": "Work gallery",
@@ -304,9 +304,9 @@
   },
   "aboutPage": {
     "title": "About Hekomimoto",
-    "subtitle": "Dent repair specialists in Poznań — precision, clarity, premium finish.",
+    "subtitle": "Dent repair specialists in Poznań - precision, professionalism and over 10 years of experience,",
     "storyTitle": "Our story",
-    "story": "Hekomimoto was built on a passion for perfect panels and modern repair methods. We specialise in Paintless Dent Repair — protecting original paint and vehicle value. We work with private clients, fleets and hail claims.",
+    "story": "Hekomimoto was built on a passion and love for motoring. We specialise in Paintless Dent Repair — protecting original paint and vehicle value. We repair both minor parking dents and hail damage. We work with private clients, fleets and car dealerships.",
     "missionTitle": "Mission",
     "mission": "Deliver dealer-level PDR: clear quotes, on-time delivery and results that speak for themselves.",
     "workshopTitle": "Workshop",

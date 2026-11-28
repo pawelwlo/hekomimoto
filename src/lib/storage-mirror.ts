@@ -8,6 +8,45 @@ export {
   normalizeRemoteMediaUrl,
 } from "@/lib/storage-urls";
 
+export async function uploadFileToStorage(
+  file: File,
+  folder: string,
+): Promise<{ url: string; path: string }> {
+  if (!file.type.startsWith("image/")) {
+    throw new Error("Only image files are allowed.");
+  }
+  const maxBytes = 8 * 1024 * 1024;
+  if (file.size > maxBytes) {
+    throw new Error("Image is too large (max 8 MB).");
+  }
+
+  const buffer = Buffer.from(await file.arrayBuffer());
+  if (!buffer.length) {
+    throw new Error("Empty image file.");
+  }
+
+  const bucket = getAdminBucket();
+  const token = randomUUID();
+  const safeName =
+    (file.name || "image.jpg").replace(/[^a-zA-Z0-9._-]/g, "_") || "image.jpg";
+  const path = `${folder.replace(/^\/+|\/+$/g, "")}/${Date.now()}-${safeName}`;
+  const object = bucket.file(path);
+
+  await object.save(buffer, {
+    contentType: file.type || "image/jpeg",
+    resumable: false,
+    metadata: {
+      cacheControl: "public, max-age=31536000, immutable",
+      metadata: {
+        firebaseStorageDownloadTokens: token,
+      },
+    },
+  });
+
+  const url = `https://firebasestorage.googleapis.com/v0/b/${bucket.name}/o/${encodeURIComponent(path)}?alt=media&token=${token}`;
+  return { url, path };
+}
+
 export async function mirrorRemoteImageToStorage(
   remoteUrl: string,
   folder: string,
