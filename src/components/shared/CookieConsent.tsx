@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
+import { Link } from "@/i18n/navigation";
 import {
   getCookieConsent,
   setCookieConsent,
@@ -41,7 +42,16 @@ export function CookieConsent() {
           {t("title")}
         </h2>
         <p id="cookie-consent-desc" className="mt-2 text-sm leading-relaxed text-muted">
-          {t("description")}
+          {t.rich("description", {
+            privacy: (chunks) => (
+              <Link
+                href="/privacy"
+                className="font-medium text-accent underline-offset-2 hover:underline"
+              >
+                {chunks}
+              </Link>
+            ),
+          })}
         </p>
         <div className="mt-4 flex flex-col gap-2 sm:flex-row">
           <Button className="flex-1" onClick={() => choose("accepted")}>

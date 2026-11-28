@@ -144,6 +144,11 @@ export async function Footer() {
                   {tNav("contact")}
                 </Link>
               </li>
+              <li>
+                <Link href="/privacy" className="text-sm text-muted hover:text-accent">
+                  {t("privacy")}
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
@@ -151,7 +156,10 @@ export async function Footer() {
 
       <div className="border-t border-white/5 px-4 py-6 text-center text-xs text-muted md:px-6">
         <p>
-          © {year} {siteConfig.name}. {t("rights")}
+          © {year} {siteConfig.name}. {t("rights")}{" "}
+          <Link href="/privacy" className="underline-offset-2 hover:text-accent hover:underline">
+            {t("privacy")}
+          </Link>
         </p>
         <p className="mt-2">
           <a

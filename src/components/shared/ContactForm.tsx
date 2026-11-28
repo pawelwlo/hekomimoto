@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { Loader2, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { PhotoAddButtons } from "@/components/shared/PhotoAddButtons";
+import { Link } from "@/i18n/navigation";
 import {
   MAX_IMAGE_FILES,
   pickImageFiles,
@@ -251,7 +252,18 @@ export function ContactForm({
         </p>
       ) : null}
 
-      <p className="text-xs text-muted">{t("privacy")}</p>
+      <p className="text-xs text-muted">
+        {t.rich("privacy", {
+          privacy: (chunks) => (
+            <Link
+              href="/privacy"
+              className="font-medium text-accent underline-offset-2 hover:underline"
+            >
+              {chunks}
+            </Link>
+          ),
+        })}
+      </p>
 
       <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={status === "sending"}>
         {status === "sending" ? (

@@ -28,6 +28,10 @@
       "title": "Blog | Hekomimoto PDR Poznań",
       "description": "Tips and paintless dent repair case studies from the Hekomimoto workshop."
     },
+    "privacy": {
+      "title": "Privacy policy | Hekomimoto",
+      "description": "How Hekomimoto processes personal data, cookies, and your GDPR rights."
+    },
     "services": {
       "pdr": {
         "title": "Paintless Dent Repair (PDR) | Hekomimoto Poznań",
@@ -83,9 +87,10 @@
   },
   "cookies": {
     "title": "Cookie notice",
-    "description": "We use cookies to keep the site working and — with your permission — to measure traffic and run remarketing (Google Tag Manager / Analytics). You can accept or decline marketing and analytics cookies.",
+    "description": "We use cookies to keep the site working and — with your permission — to measure traffic and run remarketing (Google Tag Manager / Analytics). You can accept or decline marketing and analytics cookies. Details: <privacy>privacy policy</privacy>.",
     "accept": "Accept",
-    "decline": "Decline"
+    "decline": "Decline",
+    "privacy": "Privacy policy"
   },
   "footer": {
     "tagline": "Professional paintless dent repair in Poznań.",
@@ -99,7 +104,8 @@
     "closed": "Closed",
     "map": "Map",
     "rights": "All rights reserved.",
-    "follow": "Follow us"
+    "follow": "Follow us",
+    "privacy": "Privacy policy"
   },
   "hero": {
     "headline": "Professional dent repair with the <gold>PDR</gold> method",
@@ -345,7 +351,66 @@
     "error": "Could not send. Please try again or call us.",
     "required": "This field is required.",
     "invalidPhone": "Enter a valid phone number.",
-    "privacy": "By submitting, you agree to be contacted about your quote."
+    "privacy": "By submitting, you agree to be contacted about your quote. See our <privacy>privacy policy</privacy>."
+  },
+  "privacyPage": {
+    "title": "Privacy policy",
+    "updated": "Last updated: 28 November 2026",
+    "intro": "This policy explains how Hekomimoto processes personal data of visitors to hekomimoto.com and people who use our quote and booking forms, in line with the GDPR (EU Regulation 2016/679).",
+    "sections": {
+      "controller": {
+        "title": "1. Data controller",
+        "p1": "The controller of personal data is Hekomimoto, Ul. Obornicka 344, 60-689 Poznań, Poland.",
+        "p2": "Privacy contact: kontakt@hekomimoto.com, phone +48 601 416 332."
+      },
+      "scope": {
+        "title": "2. What data we collect",
+        "p1": "Data you provide in a quote or booking form: name, phone number, email address, message content, and photos of vehicle damage.",
+        "p2": "Technical data related to site use: IP address, device/browser type, pages visited, and cookie-related information — depending on your consent settings.",
+        "p3": "We do not require an account. We do not intentionally collect special-category data under the GDPR."
+      },
+      "purposes": {
+        "title": "3. Purposes and legal bases",
+        "p1": "Handling quote requests, appointment bookings, and follow-up contact — Article 6(1)(b) GDPR (steps prior to a contract / providing the service) and Article 6(1)(f) (legitimate interest in running the business and communicating with customers).",
+        "p2": "Sending emails related to your request or booking (including confirmations) — the same bases.",
+        "p3": "Traffic measurement and remarketing (Google Tag Manager / Google Analytics and related marketing tags) — only with consent, Article 6(1)(a) GDPR. You may withdraw consent at any time by changing your cookie choice (clear this site’s local data in your browser, or contact us)."
+      },
+      "cookies": {
+        "title": "4. Cookies and similar technologies",
+        "p1": "Necessary cookies support basic site operation (for example remembering language or an admin session). They do not require consent where strictly needed to provide the service.",
+        "p2": "Analytics and marketing cookies (including via Google Tag Manager / Analytics) load only after you click “Accept” on the banner. If you choose “Decline”, we do not enable those measurement and remarketing tools.",
+        "p3": "We store your consent choice locally in the browser (localStorage) so we do not ask on every visit."
+      },
+      "recipients": {
+        "title": "5. Recipients and transfers",
+        "p1": "Data may be processed by trusted processors acting for us: hosting and infrastructure (including Vercel), transactional email (Resend), file storage and database (Google Firebase / Google Cloud), and — with consent — Google (analytics and marketing).",
+        "p2": "Some providers may process data outside the EEA (for example in the USA). Where that happens, EU-law transfer mechanisms apply (such as standard contractual clauses or adequacy decisions, when available)."
+      },
+      "retention": {
+        "title": "6. Retention",
+        "p1": "We keep enquiry and booking data for as long as needed to handle the matter and to establish or defend legal claims — usually no longer than 36 months after the last contact, unless a longer period is required by law (for example accounting rules).",
+        "p2": "Damage photos are deleted or anonymised when they are no longer needed for quoting, repair, or case documentation.",
+        "p3": "Analytics data depends on Google’s settings and your consent; after withdrawal we stop further collection for that purpose."
+      },
+      "rights": {
+        "title": "7. Your rights",
+        "p1": "You have the right to access your data, rectify it, erase it, restrict processing, data portability (where applicable), and to object to processing based on legitimate interests.",
+        "p2": "Where processing is based on consent, you may withdraw it at any time without affecting the lawfulness of processing before withdrawal.",
+        "p3": "You may lodge a complaint with the President of the Personal Data Protection Office (UODO), ul. Stawki 2, 00-193 Warsaw, Poland — uodo.gov.pl."
+      },
+      "security": {
+        "title": "8. Security",
+        "p1": "We apply organisational and technical measures appropriate to the risk (including HTTPS, limited admin access, and storage with reputable cloud providers)."
+      },
+      "changes": {
+        "title": "9. Policy changes",
+        "p1": "We may update this policy when the site or the law changes. The current version is always available at this URL; the last-updated date appears at the top of the page."
+      },
+      "contact": {
+        "title": "10. Contact",
+        "p1": "Privacy / GDPR questions: kontakt@hekomimoto.com or phone +48 601 416 332. Postal address: Ul. Obornicka 344, 60-689 Poznań, Poland."
+      }
+    }
   },
   "bookingPage": {
     "title": "Book an appointment",

@@ -28,6 +28,10 @@
       "title": "Blog | Hekomimoto PDR Poznań",
       "description": "Porady i realizacje usuwania wgnieceń metodą PDR — artykuły warsztatu Hekomimoto."
     },
+    "privacy": {
+      "title": "Polityka prywatności | Hekomimoto",
+      "description": "Informacje o przetwarzaniu danych osobowych, plikach cookies oraz Twoich prawach (RODO) w Hekomimoto."
+    },
     "services": {
       "pdr": {
         "title": "Usuwanie wgnieceń PDR | Hekomimoto Poznań",
@@ -83,9 +87,10 @@
   },
   "cookies": {
     "title": "Pliki cookies",
-    "description": "Używamy plików cookies, aby strona działała poprawnie oraz — za Twoją zgodą — do analizy ruchu i remarketingu (Google Tag Manager / Analytics). Możesz zaakceptować lub odrzucić cookies marketingowe i analityczne.",
+    "description": "Używamy plików cookies, aby strona działała poprawnie oraz — za Twoją zgodą — do analizy ruchu i remarketingu (Google Tag Manager / Analytics). Możesz zaakceptować lub odrzucić cookies marketingowe i analityczne. Szczegóły: <privacy>polityka prywatności</privacy>.",
     "accept": "Akceptuję",
-    "decline": "Odrzuć"
+    "decline": "Odrzuć",
+    "privacy": "Polityka prywatności"
   },
   "footer": {
     "tagline": "Profesjonalne usuwanie wgnieceń bez lakierowania w Poznaniu.",
@@ -99,7 +104,8 @@
     "closed": "Zamknięte",
     "map": "Mapa",
     "rights": "Wszelkie prawa zastrzeżone.",
-    "follow": "Śledź nas"
+    "follow": "Śledź nas",
+    "privacy": "Polityka prywatności"
   },
   "hero": {
     "headline": "Profesjonalne usuwanie wgnieceń metodą <gold>PDR</gold>",
@@ -345,7 +351,66 @@
     "error": "Nie udało się wysłać. Spróbuj ponownie lub zadzwoń.",
     "required": "To pole jest wymagane.",
     "invalidPhone": "Podaj prawidłowy numer telefonu.",
-    "privacy": "Wysyłając formularz, zgadzasz się na kontakt w sprawie wyceny."
+    "privacy": "Wysyłając formularz, zgadzasz się na kontakt w sprawie wyceny. Szczegóły w <privacy>polityce prywatności</privacy>."
+  },
+  "privacyPage": {
+    "title": "Polityka prywatności",
+    "updated": "Ostatnia aktualizacja: 28 listopada 2026 r.",
+    "intro": "Niniejsza polityka wyjaśnia, jak Hekomimoto przetwarza dane osobowe użytkowników strony hekomimoto.com oraz osób korzystających z formularzy wyceny i rezerwacji, zgodnie z RODO (rozporządzenie UE 2016/679).",
+    "sections": {
+      "controller": {
+        "title": "1. Administrator danych",
+        "p1": "Administratorem danych osobowych jest Hekomimoto, Ul. Obornicka 344, 60-689 Poznań, Polska.",
+        "p2": "Kontakt w sprawach ochrony danych: kontakt@hekomimoto.com, telefon +48 601 416 332."
+      },
+      "scope": {
+        "title": "2. Jakie dane zbieramy",
+        "p1": "Dane podane w formularzu wyceny lub rezerwacji: imię i nazwisko, numer telefonu, adres e-mail, treść wiadomości oraz przesłane zdjęcia uszkodzeń pojazdu.",
+        "p2": "Dane techniczne związane z korzystaniem ze strony: adres IP, typ urządzenia i przeglądarki, strony odwiedzone oraz informacje z plików cookies — w zakresie wynikającym z Twoich ustawień zgody.",
+        "p3": "Nie wymagamy zakładania konta. Nie zbieramy danych szczególnych kategorii w rozumieniu RODO."
+      },
+      "purposes": {
+        "title": "3. Cele i podstawy prawne",
+        "p1": "Obsługa zapytań o wycenę, rezerwacji terminów oraz kontakt zwrotny — art. 6 ust. 1 lit. b RODO (działania przed zawarciem umowy / wykonanie usługi) oraz lit. f (prawnie uzasadniony interes administratora polegający na prowadzeniu działalności i komunikacji z klientami).",
+        "p2": "Wysyłka wiadomości e-mail związanych ze zgłoszeniem lub rezerwacją (w tym potwierdzenia) — te same podstawy.",
+        "p3": "Analiza ruchu i remarketing (Google Tag Manager / Google Analytics oraz powiązane tagi marketingowe) — wyłącznie po wyrażeniu zgody, art. 6 ust. 1 lit. a RODO. Zgodę możesz wycofać w każdej chwili, zmieniając wybór w banerze cookies (wyczyść dane lokalne przeglądarki dla tej witryny lub skontaktuj się z nami)."
+      },
+      "cookies": {
+        "title": "4. Pliki cookies i podobne technologie",
+        "p1": "Cookies niezbędne zapewniają podstawowe działanie strony (np. zapamiętanie wyboru języka lub stanu sesji administracyjnej). Nie wymagają zgody w zakresie niezbędnym do świadczenia usługi.",
+        "p2": "Cookies analityczne i marketingowe (m.in. za pośrednictwem Google Tag Manager / Analytics) uruchamiamy dopiero po kliknięciu „Akceptuję” w banerze. Przy wyborze „Odrzuć” nie włączamy tych narzędzi do pomiaru i remarketingu.",
+        "p3": "Twój wybór zgody zapisujemy lokalnie w przeglądarce (localStorage), aby nie pytać przy każdej wizycie."
+      },
+      "recipients": {
+        "title": "5. Odbiorcy i transfery",
+        "p1": "Dane mogą być przetwarzane przez zaufanych dostawców działających na nasze zlecenie: hosting i infrastruktura (m.in. Vercel), poczta transakcyjna (Resend), magazyn plików i baza (Google Firebase / Google Cloud) oraz — po zgodzie — Google (analityka i marketing).",
+        "p2": "Część dostawców może przetwarzać dane poza EOG (np. USA). W takich przypadkach stosowane są mechanizmy przewidziane prawem UE (m.in. standardowe klauzule umowne lub decyzje o adekwatności, jeśli mają zastosowanie)."
+      },
+      "retention": {
+        "title": "6. Okres przechowywania",
+        "p1": "Dane ze zgłoszeń i rezerwacji przechowujemy przez czas potrzebny do obsługi sprawy oraz do dochodzenia lub obrony roszczeń — zwykle nie dłużej niż 36 miesięcy od ostatniego kontaktu, chyba że dłuższy okres wynika z przepisów (np. rachunkowych).",
+        "p2": "Zdjęcia uszkodzeń usuwamy lub anonimizujemy, gdy nie są już potrzebne do wyceny, naprawy albo dokumentacji sprawy.",
+        "p3": "Dane analityczne zależą od ustawień Google i Twojej zgody; po wycofaniu zgody zaprzestajemy dalszego zbierania w tym zakresie."
+      },
+      "rights": {
+        "title": "7. Twoje prawa",
+        "p1": "Przysługuje Ci prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia (w zakresie mającym zastosowanie) oraz wniesienia sprzeciwu wobec przetwarzania opartego na prawnie uzasadnionym interesie.",
+        "p2": "Gdy podstawą jest zgoda — możesz ją wycofać w dowolnym momencie bez wpływu na zgodność z prawem przetwarzania sprzed wycofania.",
+        "p3": "Masz prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (UODO), ul. Stawki 2, 00-193 Warszawa, uodo.gov.pl."
+      },
+      "security": {
+        "title": "8. Bezpieczeństwo",
+        "p1": "Stosujemy środki organizacyjne i techniczne adekwatne do ryzyka (m.in. szyfrowanie transmisji HTTPS, ograniczenie dostępu administracyjnego, przechowywanie plików u renomowanych dostawców chmury)."
+      },
+      "changes": {
+        "title": "9. Zmiany polityki",
+        "p1": "Możemy aktualizować tę politykę, gdy zmieni się sposób działania strony lub przepisy. Aktualna wersja jest zawsze dostępna pod tym adresem; data ostatniej aktualizacji znajduje się na górze strony."
+      },
+      "contact": {
+        "title": "10. Kontakt",
+        "p1": "Pytania o prywatność i RODO: kontakt@hekomimoto.com lub telefonicznie +48 601 416 332. Adres korespondencyjny: Ul. Obornicka 344, 60-689 Poznań."
+      }
+    }
   },
   "bookingPage": {
     "title": "Zarezerwuj termin",

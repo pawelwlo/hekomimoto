@@ -25,7 +25,7 @@ export const siteConfig = {
     instagram: "https://www.instagram.com/hekomimoto9/",
     google: "#",
   },
-  url: "https://hekomimoto.com",
+  url: "https://www.hekomimoto.com",
 } as const;
 
 export const navItems = [
