@@ -1,23 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { X } from "lucide-react";
-import {
-  type GalleryCategory,
-  type GalleryItem,
-} from "@/content/gallery";
+import { type GalleryItem } from "@/content/gallery";
 import { BeforeAfterSlider } from "@/components/shared/BeforeAfterSlider";
 import { cn } from "@/lib/utils";
-
-const filters: Array<GalleryCategory | "all"> = [
-  "all",
-  "hail",
-  "parking",
-  "vandalism",
-  "classic",
-];
 
 function hasPair(item: GalleryItem) {
   return Boolean(item.beforeSrc && item.afterSrc);
@@ -27,52 +16,21 @@ type GalleryGridProps = {
   items: GalleryItem[];
 };
 
-export function GalleryGrid({ items: allItems }: GalleryGridProps) {
+export function GalleryGrid({ items }: GalleryGridProps) {
   const t = useTranslations("galleryPage");
-  const [filter, setFilter] = useState<GalleryCategory | "all">("all");
   const [active, setActive] = useState<GalleryItem | null>(null);
-
-  const hasCategories = useMemo(
-    () => allItems.some((item) => Boolean(item.category)),
-    [allItems],
-  );
-
-  const items = useMemo(() => {
-    if (!hasCategories || filter === "all") return allItems;
-    return allItems.filter((i) => i.category === filter);
-  }, [allItems, filter, hasCategories]);
 
   return (
     <div>
-      {hasCategories ? (
-        <div className="mb-8 flex flex-wrap justify-center gap-2">
-          {filters.map((f) => (
-            <button
-              key={f}
-              type="button"
-              onClick={() => setFilter(f)}
-              className={cn(
-                "rounded-lg px-4 py-2 text-sm font-medium transition-colors",
-                filter === f
-                  ? "bg-accent text-white"
-                  : "border border-white/10 text-muted hover:text-white",
-              )}
-            >
-              {f === "all" ? t("all") : t(`filters.${f}`)}
-            </button>
-          ))}
-        </div>
-      ) : null}
-
       {items.length === 0 ? (
         <p className="text-center text-muted">{t("empty")}</p>
       ) : (
-        <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
           {items.map((item, index) => (
             <button
               key={item.id}
               type="button"
-              className="mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-white/10 text-left transition hover:border-accent/40"
+              className="overflow-hidden rounded-2xl border border-white/10 text-left transition hover:border-accent/40"
               onClick={() => setActive(item)}
             >
               <div
@@ -86,7 +44,7 @@ export function GalleryGrid({ items: allItems }: GalleryGridProps) {
                   alt={item.alt}
                   fill
                   className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                  sizes="(max-width: 1024px) 50vw, 33vw"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
