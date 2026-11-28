@@ -66,7 +66,7 @@ export default async function AboutPage({
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10">
                 <Image
                   src={workshop?.src ?? workshopImageFallback}
-                  alt={workshop?.alt ?? ""}
+                  alt={workshop?.alt || t("workshopImageAlt")}
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"

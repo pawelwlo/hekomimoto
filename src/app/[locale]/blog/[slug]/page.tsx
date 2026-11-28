@@ -90,7 +90,7 @@ export default async function BlogPostPage({
                   proxyWordpressMediaUrl(post.coverImageUrl) ??
                   post.coverImageUrl
                 }
-                alt=""
+                alt={post.title}
                 referrerPolicy="no-referrer"
                 className="w-full object-cover"
               />

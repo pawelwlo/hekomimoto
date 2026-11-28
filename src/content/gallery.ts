@@ -1,5 +1,6 @@
 import { unstable_noStore as noStore } from "next/cache";
 import type { GalleryImage } from "@/lib/gallery/types";
+import { normalizeImageAlt } from "@/lib/image-alt";
 import { proxyWordpressMediaUrl } from "@/lib/wordpress-media";
 
 export type GalleryCategory = "hail" | "parking" | "vandalism" | "classic";
@@ -135,7 +136,7 @@ function toGalleryItem(image: GalleryImage): GalleryItem {
     fullSrc: proxyWordpressMediaUrl(image.fullSrc) ?? undefined,
     beforeSrc: proxyWordpressMediaUrl(image.beforeSrc) ?? undefined,
     afterSrc: proxyWordpressMediaUrl(image.afterSrc) ?? undefined,
-    alt: image.alt,
+    alt: normalizeImageAlt(image.alt || local?.alt),
   };
 }
 

@@ -4,6 +4,7 @@ import {
   localGalleryItems,
   type GalleryCategory,
 } from "@/content/gallery";
+import { normalizeImageAlt } from "@/lib/image-alt";
 import {
   GALLERY_CATEGORIES,
   MAX_FEATURED_HOME,
@@ -40,7 +41,7 @@ function asImage(id: string, data: Record<string, unknown>): GalleryImage {
     fullSrc: data.fullSrc ? String(data.fullSrc) : null,
     beforeSrc: data.beforeSrc ? String(data.beforeSrc) : null,
     afterSrc: data.afterSrc ? String(data.afterSrc) : null,
-    alt: String(data.alt ?? ""),
+    alt: normalizeImageAlt(String(data.alt ?? "")),
     sortOrder: typeof data.sortOrder === "number" ? data.sortOrder : 0,
     category: asCategory(data.category),
     featuredOnHome,
@@ -123,23 +124,31 @@ async function seedLocalGalleryIfEmpty(): Promise<GalleryImage[]> {
   return seeded;
 }
 
-/** Keep local seed metadata (e.g. vandalism category) in sync on existing docs. */
+/** Keep local seed metadata (category + alt typos/empties) in sync on existing docs. */
 async function syncLocalGalleryMetadata() {
   const db = getAdminDb();
   const batch = db.batch();
   let writes = 0;
 
   for (const item of localGalleryItems) {
-    if (!item.category) continue;
     const ref = db.collection(COLLECTION).doc(item.id);
     const snap = await ref.get();
     if (!snap.exists) continue;
     const data = snap.data() as Record<string, unknown>;
-    if (asCategory(data.category) === item.category) continue;
-    batch.update(ref, {
-      category: item.category,
-      updatedAt: nowIso(),
-    });
+    const patch: Record<string, unknown> = {};
+
+    if (item.category && asCategory(data.category) !== item.category) {
+      patch.category = item.category;
+    }
+
+    const currentAlt = String(data.alt ?? "");
+    const normalized = normalizeImageAlt(currentAlt || item.alt, item.alt);
+    if (normalized !== currentAlt) {
+      patch.alt = normalized;
+    }
+
+    if (Object.keys(patch).length === 0) continue;
+    batch.update(ref, { ...patch, updatedAt: nowIso() });
     writes += 1;
   }
 
@@ -348,7 +357,7 @@ export async function importWordpressGalleryImages(options?: {
         fullSrc,
         beforeSrc: null,
         afterSrc: null,
-        alt: item.alt || "Hekomimoto PDR",
+        alt: normalizeImageAlt(item.alt),
         sortOrder: nextOrder,
         category: null,
         featuredOnHome: false,
@@ -506,8 +515,8 @@ export async function createGalleryImage(input: {
   beforeFile?: File | null;
   afterFile?: File | null;
 }) {
-  const alt = input.alt.trim();
-  if (!alt) throw new Error("Alt text is required");
+  if (!input.alt.trim()) throw new Error("Alt text is required");
+  const alt = normalizeImageAlt(input.alt);
   if (!input.file) throw new Error("Image is required");
 
   const featuredOnHome = Boolean(input.featuredOnHome);
@@ -650,7 +659,7 @@ export async function updateGalleryImage(
       input.afterSrc !== undefined
         ? input.afterSrc?.trim() || null
         : afterSrc,
-    alt: input.alt?.trim() || existing.alt,
+    alt: normalizeImageAlt(input.alt?.trim() || existing.alt),
     sortOrder:
       typeof input.sortOrder === "number" ? input.sortOrder : existing.sortOrder,
     category:

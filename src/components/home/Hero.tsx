@@ -10,7 +10,7 @@ export async function Hero() {
     <section className="relative min-h-[88vh] overflow-hidden">
       <Image
         src={heroImage}
-        alt=""
+        alt={t("imageAlt")}
         fill
         priority
         fetchPriority="high"

@@ -110,7 +110,8 @@
   "hero": {
     "headline": "Professional dent repair with the <gold>PDR</gold> method",
     "subheadline": "PDR is dent repair <gold>without repainting</gold>. We preserve original paint, vehicle value and your time.",
-    "badge": "Hekomimoto · Poznań"
+    "badge": "Hekomimoto · Poznań",
+    "imageAlt": "Hekomimoto workshop in Poznań — paintless dent repair (PDR)"
   },
   "trust": {
     "title": "Why customers trust us",
@@ -310,6 +311,7 @@
     "mission": "Deliver dealer-level PDR: clear quotes, on-time delivery and results that speak for themselves.",
     "workshopTitle": "Workshop",
     "workshop": "Our base at Ul. Obornicka 344 in Poznań is set up for precise PDR. We also travel to clients on request.",
+    "workshopImageAlt": "Hekomimoto workshop — paintless dent repair (PDR)",
     "teamTitle": "Team",
     "teamNote": "Team photos — placeholder for client assets."
   },

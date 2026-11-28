@@ -54,11 +54,11 @@ export function BeforeAfterSlider({
         dragging.current = false;
       }}
       role="img"
-      aria-label={t("drag")}
+      aria-label={alt ? `${alt}. ${t("drag")}` : t("drag")}
     >
       <Image
         src={afterSrc}
-        alt={alt}
+        alt=""
         fill
         className="object-cover"
         sizes="(max-width: 768px) 100vw, 800px"
@@ -69,7 +69,7 @@ export function BeforeAfterSlider({
       >
         <Image
           src={beforeSrc}
-          alt={alt}
+          alt=""
           fill
           className="object-cover"
           sizes="(max-width: 768px) 100vw, 800px"

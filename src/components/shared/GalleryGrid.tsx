@@ -77,6 +77,7 @@ export function GalleryGrid({ items }: GalleryGridProps) {
               <BeforeAfterSlider
                 beforeSrc={active.beforeSrc!}
                 afterSrc={active.afterSrc!}
+                alt={active.alt}
               />
             ) : (
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-white/10 sm:aspect-[4/3]">

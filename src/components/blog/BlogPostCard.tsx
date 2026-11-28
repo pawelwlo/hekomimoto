@@ -32,7 +32,7 @@ export function BlogPostCard({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={proxyWordpressMediaUrl(post.coverImageUrl) ?? post.coverImageUrl}
-              alt=""
+              alt={post.title}
               referrerPolicy="no-referrer"
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />

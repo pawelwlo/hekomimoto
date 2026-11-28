@@ -110,7 +110,8 @@
   "hero": {
     "headline": "Profesjonalne usuwanie wgnieceń metodą <gold>PDR</gold>",
     "subheadline": "PDR to naprawa wgnieceń <gold>bez lakierowania</gold>. Zachowujemy oryginalny lakier, wartość auta i Twój czas.",
-    "badge": "Hekomimoto · Poznań"
+    "badge": "Hekomimoto · Poznań",
+    "imageAlt": "Warsztat Hekomimoto w Poznaniu — usuwanie wgnieceń metodą PDR"
   },
   "trust": {
     "title": "Dlaczego klienci nam ufają",
@@ -310,6 +311,7 @@
     "mission": "Dostarczać naprawy PDR na poziomie dealerskim: jasna wycena, terminowość i efekt, którego nie trzeba tłumaczyć — widać go od razu.",
     "workshopTitle": "Warsztat",
     "workshop": "Nasza siedziba przy ul. Obornickiej 344 w Poznaniu jest przygotowana do precyzyjnych napraw PDR. Na życzenie dojeżdżamy też do klienta.",
+    "workshopImageAlt": "Warsztat Hekomimoto — naprawa karoserii metodą PDR",
     "teamTitle": "Zespół",
     "teamNote": "Zdjęcia zespołu — miejsce na materiały klienta."
   },
