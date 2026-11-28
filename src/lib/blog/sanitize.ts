@@ -1,4 +1,11 @@
+import { proxyWordpressMediaUrl } from "@/lib/wordpress-media";
+
 const WP_ORIGIN = "https://hekomimoto.com";
+
+function rewriteBlogMediaUrl(raw: string) {
+  const absolute = raw.startsWith("/") ? `${WP_ORIGIN}${raw}` : raw;
+  return proxyWordpressMediaUrl(absolute) ?? absolute;
+}
 
 /** Light HTML cleanup for admin/WP content before save/display. */
 export function sanitizeBlogHtml(html: string) {
@@ -13,19 +20,44 @@ export function sanitizeBlogHtml(html: string) {
 /**
  * Prepare WP HTML for rendering on our domain:
  * - sanitize
- * - absolute-ize relative /wp-content URLs
+ * - rewrite /wp-content uploads through /api/wp-media (legacy host IP)
  * - set referrerpolicy=no-referrer so host.pl hotlink protection does not 403
  */
+function rewriteSrcset(value: string) {
+  return value
+    .split(",")
+    .map((part) => {
+      const trimmed = part.trim();
+      if (!trimmed) return trimmed;
+      const bits = trimmed.split(/\s+/);
+      const url = bits[0] ?? "";
+      const descriptor = bits.slice(1).join(" ");
+      const next = rewriteBlogMediaUrl(url);
+      return descriptor ? `${next} ${descriptor}` : next;
+    })
+    .join(", ");
+}
+
 export function prepareBlogHtml(html: string) {
   let out = sanitizeBlogHtml(html);
 
   out = out.replace(
-    /(src|href)=(["'])\/(wp-content\/[^"']+)\2/gi,
-    `$1=$2${WP_ORIGIN}/$3$2`,
+    /(src|href)=(["'])([^"']+)\2/gi,
+    (match, attr: string, quote: string, value: string) => {
+      if (
+        !/\/wp-content\/uploads\//i.test(value) &&
+        !value.startsWith("/wp-content/")
+      ) {
+        return match;
+      }
+      return `${attr}=${quote}${rewriteBlogMediaUrl(value)}${quote}`;
+    },
   );
+
   out = out.replace(
-    /(src|href)=(["'])https?:\/\/www\.hekomimoto\.com\//gi,
-    `$1=$2${WP_ORIGIN}/`,
+    /srcset=(["'])([^"']+)\1/gi,
+    (_match, quote: string, value: string) =>
+      `srcset=${quote}${rewriteSrcset(value)}${quote}`,
   );
 
   out = out.replace(/<img\b([^>]*?)>/gi, (_match, attrs: string) => {

@@ -334,6 +334,11 @@
     "takePhoto": "Take photo",
     "fromGallery": "From gallery",
     "removePhoto": "Remove",
+    "photoErrors": {
+      "wrongType": "“{name}” is not an image (photos only).",
+      "tooLarge": "“{name}” is too large (max 5 MB).",
+      "tooMany": "You can attach up to {max} photos. “{name}” was not added."
+    },
     "submit": "Send request",
     "sending": "Sending…",
     "success": "Thank you! We’ll be in touch soon.",

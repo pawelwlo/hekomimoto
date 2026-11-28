@@ -4,11 +4,13 @@ import {
   createBlogPost,
   deleteBlogPost,
   listBlogPosts,
+  mirrorRemoteBlogImagesToStorage,
   updateBlogPost,
 } from "@/lib/blog/store";
 import { FirebaseAdminConfigError } from "@/lib/firebase-admin";
 
 export const runtime = "nodejs";
+export const maxDuration = 120;
 
 export async function GET() {
   if (!(await isAdminAuthenticated())) {
@@ -36,6 +38,8 @@ export async function POST(request: Request) {
   }
 
   const body = (await request.json().catch(() => null)) as {
+    action?: string;
+    limit?: number;
     title?: string;
     slug?: string;
     excerpt?: string;
@@ -45,6 +49,13 @@ export async function POST(request: Request) {
   } | null;
 
   try {
+    if (body?.action === "mirrorRemote") {
+      const result = await mirrorRemoteBlogImagesToStorage({
+        limit: body.limit,
+      });
+      return NextResponse.json({ ok: true, ...result });
+    }
+
     const post = await createBlogPost({
       title: String(body?.title ?? ""),
       slug: body?.slug,
@@ -55,6 +66,9 @@ export async function POST(request: Request) {
     });
     return NextResponse.json({ ok: true, post });
   } catch (error) {
+    if (error instanceof FirebaseAdminConfigError) {
+      return NextResponse.json({ error: error.message }, { status: 503 });
+    }
     const message = error instanceof Error ? error.message : "Failed";
     return NextResponse.json({ error: message }, { status: 400 });
   }

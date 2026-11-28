@@ -1,5 +1,6 @@
 import { unstable_noStore as noStore } from "next/cache";
 import type { GalleryImage } from "@/lib/gallery/types";
+import { proxyWordpressMediaUrl } from "@/lib/wordpress-media";
 
 export type GalleryCategory = "hail" | "parking" | "vandalism" | "classic";
 
@@ -124,23 +125,6 @@ export const localGalleryItems: GalleryItem[] = [
     height: 1920,
   },
 ];
-
-function proxyWordpressMediaUrl(src: string | null | undefined) {
-  if (!src) return src ?? undefined;
-  try {
-    const url = new URL(src, "https://hekomimoto.com");
-    if (
-      (url.hostname === "hekomimoto.com" ||
-        url.hostname === "www.hekomimoto.com") &&
-      url.pathname.startsWith("/wp-content/uploads/")
-    ) {
-      return `/api/wp-media?src=${encodeURIComponent(url.toString())}`;
-    }
-  } catch {
-    // keep original
-  }
-  return src;
-}
 
 function toGalleryItem(image: GalleryImage): GalleryItem {
   const local = localGalleryItems.find((item) => item.id === image.id);

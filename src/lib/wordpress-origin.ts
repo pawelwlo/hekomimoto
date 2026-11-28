@@ -1,13 +1,15 @@
 import dns from "dns";
 import https from "https";
 import http from "http";
+import { WORDPRESS_HOST } from "@/lib/wordpress-media";
+
+export { WORDPRESS_HOST, proxyWordpressMediaUrl } from "@/lib/wordpress-media";
 
 /**
  * After hekomimoto.com was pointed at Vercel/App Hosting, WordPress media
  * still lives on the old hosting IP. Force lookups for that host so admin
  * import/mirror can keep downloading until WP is decommissioned.
  */
-export const WORDPRESS_HOST = "hekomimoto.com";
 export const WORDPRESS_LEGACY_IP =
   process.env.WORDPRESS_LEGACY_IP?.trim() || "94.152.152.239";
 

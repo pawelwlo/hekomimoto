@@ -2,6 +2,12 @@ import { randomUUID } from "crypto";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { sanitizeBlogHtml, slugify, stripHtml } from "@/lib/blog/sanitize";
 import type { BlogPost, BlogPostInput, BlogPostStatus } from "@/lib/blog/types";
+import {
+  deleteStoragePaths,
+  mediaUrlRewriteVariants,
+  mirrorRemoteImageToStorage,
+  normalizeRemoteMediaUrl,
+} from "@/lib/storage-mirror";
 
 const POSTS = "blogPosts";
 
@@ -22,6 +28,144 @@ function asPost(id: string, data: Record<string, unknown>): BlogPost {
     createdAt: String(data.createdAt ?? nowIso()),
     updatedAt: String(data.updatedAt ?? nowIso()),
     wpId: typeof data.wpId === "number" ? data.wpId : null,
+    storagePaths: Array.isArray(data.storagePaths)
+      ? data.storagePaths.map(String)
+      : [],
+  };
+}
+
+function collectRemoteMediaUrls(post: BlogPost): string[] {
+  const found = new Set<string>();
+  const add = (raw: string | null | undefined) => {
+    if (!raw) return;
+    const normalized = normalizeRemoteMediaUrl(raw);
+    if (normalized) found.add(normalized);
+  };
+
+  add(post.coverImageUrl);
+
+  for (const match of post.contentHtml.matchAll(
+    /(?:src|href)=["']([^"']+)["']/gi,
+  )) {
+    add(match[1]);
+  }
+
+  for (const match of post.contentHtml.matchAll(/srcset=["']([^"']+)["']/gi)) {
+    const value = match[1] ?? "";
+    for (const part of value.split(",")) {
+      const url = part.trim().split(/\s+/)[0];
+      add(url);
+    }
+  }
+
+  return [...found];
+}
+
+export function blogPostNeedsRemoteMirror(post: BlogPost) {
+  return collectRemoteMediaUrls(post).length > 0;
+}
+
+function rewriteMediaUrls(
+  html: string,
+  replacements: Map<string, string>,
+): string {
+  let out = html;
+  for (const [remote, local] of replacements) {
+    for (const variant of mediaUrlRewriteVariants(remote)) {
+      if (!variant || variant === local) continue;
+      out = out.split(variant).join(local);
+    }
+  }
+  return out;
+}
+
+async function mirrorBlogPostImages(
+  post: BlogPost,
+  maxDownloads: number,
+): Promise<{ post: BlogPost; downloaded: number } | null> {
+  const remotes = collectRemoteMediaUrls(post);
+  if (!remotes.length || maxDownloads <= 0) return null;
+
+  const batch = remotes.slice(0, maxDownloads);
+  const replacements = new Map<string, string>();
+  const storagePaths = [...post.storagePaths];
+
+  for (const remote of batch) {
+    const uploaded = await mirrorRemoteImageToStorage(
+      remote,
+      `blog/${post.id}`,
+    );
+    storagePaths.push(uploaded.path);
+    replacements.set(remote, uploaded.url);
+  }
+
+  let coverImageUrl = post.coverImageUrl;
+  if (coverImageUrl) {
+    const normalized = normalizeRemoteMediaUrl(coverImageUrl);
+    if (normalized && replacements.has(normalized)) {
+      coverImageUrl = replacements.get(normalized)!;
+    }
+  }
+
+  const contentHtml = rewriteMediaUrls(post.contentHtml, replacements);
+  const updated: BlogPost = {
+    ...post,
+    coverImageUrl,
+    contentHtml,
+    storagePaths,
+    updatedAt: nowIso(),
+  };
+
+  const db = getAdminDb();
+  await db.collection(POSTS).doc(post.id).set(updated);
+  return { post: updated, downloaded: batch.length };
+}
+
+/**
+ * Copy WordPress (and other remote) images from blog posts into Firebase
+ * Storage, rewriting cover + HTML URLs. Batched by download count.
+ */
+export async function mirrorRemoteBlogImagesToStorage(options?: {
+  limit?: number;
+}): Promise<{
+  posts: BlogPost[];
+  mirroredPosts: number;
+  mirroredFiles: number;
+  failed: number;
+  remaining: number;
+}> {
+  const limit = Math.max(1, Math.min(options?.limit ?? 12, 40));
+  const all = await listBlogPosts({ status: "all" });
+  const pending = all.filter(blogPostNeedsRemoteMirror);
+
+  let mirroredPosts = 0;
+  let mirroredFiles = 0;
+  let failed = 0;
+  let downloadsLeft = limit;
+
+  for (const post of pending) {
+    if (downloadsLeft <= 0) break;
+    try {
+      const result = await mirrorBlogPostImages(post, downloadsLeft);
+      if (!result) continue;
+      mirroredPosts += 1;
+      mirroredFiles += result.downloaded;
+      downloadsLeft -= result.downloaded;
+    } catch (error) {
+      failed += 1;
+      console.error("[blog] mirror failed", post.id, error);
+    }
+  }
+
+  const posts = await listBlogPosts({ status: "all" });
+  const remaining = posts.filter(blogPostNeedsRemoteMirror).length;
+
+  return {
+    posts,
+    mirroredPosts,
+    mirroredFiles,
+    failed,
+    remaining,
   };
 }
 
@@ -104,6 +248,7 @@ export async function createBlogPost(input: BlogPostInput & { wpId?: number | nu
     createdAt: now,
     updatedAt: now,
     wpId: input.wpId ?? null,
+    storagePaths: [],
   };
 
   const db = getAdminDb();
@@ -167,6 +312,8 @@ export async function deleteBlogPost(id: string) {
   const ref = db.collection(POSTS).doc(id);
   const snap = await ref.get();
   if (!snap.exists) throw new Error("Post not found");
+  const post = asPost(snap.id, snap.data() as Record<string, unknown>);
+  await deleteStoragePaths(post.storagePaths);
   await ref.delete();
 }
 

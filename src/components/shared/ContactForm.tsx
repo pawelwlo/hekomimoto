@@ -5,15 +5,18 @@ import { useState, type FormEvent } from "react";
 import { Loader2, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { PhotoAddButtons } from "@/components/shared/PhotoAddButtons";
+import {
+  MAX_IMAGE_FILES,
+  pickImageFiles,
+  type ImageReject,
+  type ImageRejectReason,
+} from "@/lib/image-upload";
 import { cn } from "@/lib/utils";
 
 type ContactFormProps = {
   className?: string;
   onSuccess?: () => void;
 };
-
-const MAX_FILES = 6;
-const MAX_SIZE = 5 * 1024 * 1024;
 
 export function ContactForm({
   className,
@@ -33,20 +36,42 @@ export function ContactForm({
   );
   const [fieldError, setFieldError] = useState<string | null>(null);
 
-  function addFiles(list: FileList | null) {
-    if (!list) return;
-    const next = [...files];
-    const nextPreviews = [...previews];
-    for (const file of Array.from(list)) {
-      if (next.length >= MAX_FILES) break;
-      if (!file.type.startsWith("image/")) continue;
-      if (file.size > MAX_SIZE) continue;
-      next.push(file);
-      nextPreviews.push(URL.createObjectURL(file));
+  function describeRejects(rejected: ImageReject[]) {
+    return rejected
+      .map((item) =>
+        t(`photoErrors.${item.reason}`, {
+          name: item.name,
+          max: MAX_IMAGE_FILES,
+        }),
+      )
+      .join(" ");
+  }
+
+  function messageForApiImageError(data: {
+    code?: string;
+    fileName?: string;
+    error?: string;
+  }) {
+    const code = data.code as ImageRejectReason | undefined;
+    if (code === "wrongType" || code === "tooLarge" || code === "tooMany") {
+      return t(`photoErrors.${code}`, {
+        name: data.fileName || "file",
+        max: MAX_IMAGE_FILES,
+      });
     }
-    setFiles(next);
-    setPreviews(nextPreviews);
-    setFieldError(null);
+    return data.error?.trim() || t("error");
+  }
+
+  function addFiles(list: FileList | null) {
+    const { accepted, rejected } = pickImageFiles(list, files.length);
+    if (accepted.length) {
+      setFiles((current) => [...current, ...accepted]);
+      setPreviews((current) => [
+        ...current,
+        ...accepted.map((file) => URL.createObjectURL(file)),
+      ]);
+    }
+    setFieldError(rejected.length ? describeRejects(rejected) : null);
   }
 
   function removeFile(index: number) {
@@ -84,7 +109,16 @@ export function ContactForm({
       files.forEach((file) => body.append("files", file));
 
       const res = await fetch("/api/quote", { method: "POST", body });
-      if (!res.ok) throw new Error("failed");
+      const data = (await res.json().catch(() => null)) as {
+        code?: string;
+        fileName?: string;
+        error?: string;
+      } | null;
+      if (!res.ok) {
+        setStatus("error");
+        setFieldError(messageForApiImageError(data ?? {}));
+        return;
+      }
       setStatus("success");
       setName("");
       setPhone("");
@@ -97,6 +131,7 @@ export function ContactForm({
       onSuccess?.();
     } catch {
       setStatus("error");
+      setFieldError(t("error"));
     }
   }
 
@@ -210,7 +245,7 @@ export function ContactForm({
           {t("success")}
         </p>
       ) : null}
-      {status === "error" ? (
+      {status === "error" && !fieldError ? (
         <p className="text-sm text-red-400" role="alert">
           {t("error")}
         </p>

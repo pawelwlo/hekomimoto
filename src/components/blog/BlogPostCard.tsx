@@ -1,5 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import type { BlogPost } from "@/lib/blog/types";
+import { proxyWordpressMediaUrl } from "@/lib/wordpress-media";
 
 function formatDate(value: string | null, locale: string) {
   if (!value) return "";
@@ -30,7 +31,7 @@ export function BlogPostCard({
           <div className="aspect-[16/10] overflow-hidden bg-surface-elevated">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={post.coverImageUrl}
+              src={proxyWordpressMediaUrl(post.coverImageUrl) ?? post.coverImageUrl}
               alt=""
               referrerPolicy="no-referrer"
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"

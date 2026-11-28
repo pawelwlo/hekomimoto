@@ -5,6 +5,12 @@ import { useLocale, useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, Loader2, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { PhotoAddButtons } from "@/components/shared/PhotoAddButtons";
+import {
+  MAX_IMAGE_FILES,
+  pickImageFiles,
+  type ImageReject,
+  type ImageRejectReason,
+} from "@/lib/image-upload";
 import { cn } from "@/lib/utils";
 import { monthMatrix, todayWarsawDate } from "@/lib/booking/time";
 
@@ -90,18 +96,42 @@ export function BookingCalendar() {
     setMonthIndex(d.getUTCMonth());
   }
 
-  function addFiles(list: FileList | null) {
-    if (!list) return;
-    const next = [...files];
-    const nextPreviews = [...previews];
-    for (const file of Array.from(list)) {
-      if (!file.type.startsWith("image/")) continue;
-      if (next.length >= 6) break;
-      next.push(file);
-      nextPreviews.push(URL.createObjectURL(file));
+  function describeRejects(rejected: ImageReject[]) {
+    return rejected
+      .map((item) =>
+        tForm(`photoErrors.${item.reason}`, {
+          name: item.name,
+          max: MAX_IMAGE_FILES,
+        }),
+      )
+      .join(" ");
+  }
+
+  function messageForApiImageError(data: {
+    code?: string;
+    fileName?: string;
+    error?: string;
+  }) {
+    const code = data.code as ImageRejectReason | undefined;
+    if (code === "wrongType" || code === "tooLarge" || code === "tooMany") {
+      return tForm(`photoErrors.${code}`, {
+        name: data.fileName || "file",
+        max: MAX_IMAGE_FILES,
+      });
     }
-    setFiles(next);
-    setPreviews(nextPreviews);
+    return data.error?.trim() || t("errors.generic");
+  }
+
+  function addFiles(list: FileList | null) {
+    const { accepted, rejected } = pickImageFiles(list, files.length);
+    if (accepted.length) {
+      setFiles((current) => [...current, ...accepted]);
+      setPreviews((current) => [
+        ...current,
+        ...accepted.map((file) => URL.createObjectURL(file)),
+      ]);
+    }
+    setError(rejected.length ? describeRejects(rejected) : null);
   }
 
   function removeFile(index: number) {
@@ -142,10 +172,14 @@ export function BookingCalendar() {
         method: "POST",
         body: form,
       });
-      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      const data = (await res.json().catch(() => ({}))) as {
+        code?: string;
+        fileName?: string;
+        error?: string;
+      };
       if (!res.ok) {
         setStatus("error");
-        setError(data.error ?? t("errors.generic"));
+        setError(messageForApiImageError(data));
         return;
       }
 

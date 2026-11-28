@@ -13,6 +13,8 @@ export type BlogPost = {
   updatedAt: string;
   /** WordPress post id when imported */
   wpId: number | null;
+  /** Firebase Storage object paths owned by this post */
+  storagePaths: string[];
 };
 
 export type BlogPostInput = {

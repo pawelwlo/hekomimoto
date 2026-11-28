@@ -334,6 +334,11 @@
     "takePhoto": "Zrób zdjęcie",
     "fromGallery": "Z galerii",
     "removePhoto": "Usuń",
+    "photoErrors": {
+      "wrongType": "„{name}” nie jest obrazem (dozwolone są tylko zdjęcia).",
+      "tooLarge": "„{name}” jest za duże (maks. 5 MB).",
+      "tooMany": "Można dodać maks. {max} zdjęć. „{name}” nie zostało dodane."
+    },
     "submit": "Wyślij zgłoszenie",
     "sending": "Wysyłanie…",
     "success": "Dziękujemy! Odezwiemy się wkrótce.",

@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { slugify } from "@/lib/blog/sanitize";
 import type { BlogPost, BlogPostStatus } from "@/lib/blog/types";
+import { isOwnedStorageUrl } from "@/lib/storage-urls";
 
 type Draft = {
   id?: string;
@@ -120,6 +121,60 @@ export function AdminBlogPanel() {
     });
   }
 
+  const remotePostCount = useMemo(() => {
+    return posts.filter((post) => {
+      if (post.coverImageUrl && !isOwnedStorageUrl(post.coverImageUrl)) {
+        return true;
+      }
+      return /(?:src|href|srcset)=["'][^"']*wp-content\/uploads\//i.test(
+        post.contentHtml,
+      );
+    }).length;
+  }, [posts]);
+
+  async function downloadRemoteToStorage() {
+    setBusy(true);
+    setMessage("Pobieranie zdjęć bloga z WordPress do Storage…");
+    let mirroredFiles = 0;
+    let mirroredPosts = 0;
+    let failedTotal = 0;
+
+    try {
+      for (;;) {
+        const res = await fetch("/api/admin/posts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "mirrorRemote", limit: 12 }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          setMessage(data.error ?? "Pobieranie do Storage nie powiodło się.");
+          return;
+        }
+
+        mirroredFiles += Number(data.mirroredFiles ?? 0);
+        mirroredPosts += Number(data.mirroredPosts ?? 0);
+        failedTotal += Number(data.failed ?? 0);
+        if (Array.isArray(data.posts)) setPosts(data.posts);
+
+        const remaining = Number(data.remaining ?? 0);
+        setMessage(
+          `Pobrano ${mirroredFiles} plików (${mirroredPosts} wpisów)… pozostało ${remaining} wpisów.`,
+        );
+        if (remaining <= 0) break;
+      }
+
+      setMessage(
+        failedTotal > 0
+          ? `Gotowe: skopiowano ${mirroredFiles} zdjęć bloga (${failedTotal} błędów).`
+          : `Gotowe: skopiowano ${mirroredFiles} zdjęć bloga do Firebase Storage.`,
+      );
+      await refresh();
+    } finally {
+      setBusy(false);
+    }
+  }
+
   if (loading) {
     return (
       <div className="flex items-center gap-2 text-muted">
@@ -137,9 +192,20 @@ export function AdminBlogPanel() {
           </h2>
           <p className="mt-1 text-sm text-muted">
             Twórz, edytuj i usuwaj wpisy na blogu.
+            {remotePostCount > 0
+              ? ` ${remotePostCount} wpisów nadal ma zdjęcia na WordPress — użyj „Pobierz do Storage” przed wyłączeniem WP.`
+              : " Wszystkie wykryte zdjęcia bloga są w Firebase Storage (lub lokalne)."}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Button
+            size="sm"
+            variant="secondary"
+            disabled={busy || remotePostCount === 0}
+            onClick={() => void downloadRemoteToStorage()}
+          >
+            Pobierz do Storage
+          </Button>
           <Button
             size="sm"
             disabled={busy}

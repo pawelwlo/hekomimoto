@@ -6,6 +6,7 @@ import { getBlogPostBySlug, listBlogPosts } from "@/lib/blog/store";
 import { prepareBlogHtml } from "@/lib/blog/sanitize";
 import { buildPageMetadata } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
+import { proxyWordpressMediaUrl } from "@/lib/wordpress-media";
 
 export async function generateStaticParams() {
   try {
@@ -85,7 +86,10 @@ export default async function BlogPostPage({
             <div className="mt-8 overflow-hidden rounded-2xl border border-white/10">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={post.coverImageUrl}
+                src={
+                  proxyWordpressMediaUrl(post.coverImageUrl) ??
+                  post.coverImageUrl
+                }
                 alt=""
                 referrerPolicy="no-referrer"
                 className="w-full object-cover"

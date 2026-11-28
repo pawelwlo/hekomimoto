@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
+import {
+  MAX_IMAGE_BYTES,
+  MAX_IMAGE_FILES,
+} from "@/lib/image-upload";
 import { MailerConfigError, sendQuoteEmails } from "@/lib/mailer";
 
 export const runtime = "nodejs";
-
-const MAX_FILES = 6;
-const MAX_SIZE = 5 * 1024 * 1024;
 
 export async function POST(request: Request) {
   try {
@@ -42,9 +43,13 @@ export async function POST(request: Request) {
       );
     }
 
-    if (files.length > MAX_FILES) {
+    if (files.length > MAX_IMAGE_FILES) {
       return NextResponse.json(
-        { error: `Maximum ${MAX_FILES} images allowed.` },
+        {
+          code: "tooMany",
+          fileName: files[MAX_IMAGE_FILES]?.name || "file",
+          error: `Maximum ${MAX_IMAGE_FILES} images allowed.`,
+        },
         { status: 400 },
       );
     }
@@ -52,13 +57,21 @@ export async function POST(request: Request) {
     for (const file of files) {
       if (!file.type.startsWith("image/")) {
         return NextResponse.json(
-          { error: "Only image files are allowed." },
+          {
+            code: "wrongType",
+            fileName: file.name || "file",
+            error: `"${file.name || "file"}" is not an image.`,
+          },
           { status: 400 },
         );
       }
-      if (file.size > MAX_SIZE) {
+      if (file.size > MAX_IMAGE_BYTES) {
         return NextResponse.json(
-          { error: "Each image must be 5 MB or smaller." },
+          {
+            code: "tooLarge",
+            fileName: file.name || "file",
+            error: `"${file.name || "file"}" is too large (max 5 MB).`,
+          },
           { status: 400 },
         );
       }
