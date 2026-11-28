@@ -53,12 +53,17 @@ export function CookieConsent() {
             ),
           })}
         </p>
-        <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-          <Button className="flex-1" onClick={() => choose("accepted")}>
+        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:gap-2">
+          <Button
+            size="lg"
+            className="min-h-12 w-full shrink-0 sm:flex-1"
+            onClick={() => choose("accepted")}
+          >
             {t("accept")}
           </Button>
           <Button
-            className="flex-1"
+            size="lg"
+            className="min-h-12 w-full shrink-0 sm:flex-1"
             variant="outline"
             onClick={() => choose("declined")}
           >
