@@ -125,15 +125,32 @@ export const localGalleryItems: GalleryItem[] = [
   },
 ];
 
+function proxyWordpressMediaUrl(src: string | null | undefined) {
+  if (!src) return src ?? undefined;
+  try {
+    const url = new URL(src, "https://hekomimoto.com");
+    if (
+      (url.hostname === "hekomimoto.com" ||
+        url.hostname === "www.hekomimoto.com") &&
+      url.pathname.startsWith("/wp-content/uploads/")
+    ) {
+      return `/api/wp-media?src=${encodeURIComponent(url.toString())}`;
+    }
+  } catch {
+    // keep original
+  }
+  return src;
+}
+
 function toGalleryItem(image: GalleryImage): GalleryItem {
   const local = localGalleryItems.find((item) => item.id === image.id);
   return {
     id: image.id,
     category: image.category ?? local?.category,
-    src: image.src,
-    fullSrc: image.fullSrc ?? undefined,
-    beforeSrc: image.beforeSrc ?? undefined,
-    afterSrc: image.afterSrc ?? undefined,
+    src: proxyWordpressMediaUrl(image.src) ?? image.src,
+    fullSrc: proxyWordpressMediaUrl(image.fullSrc) ?? undefined,
+    beforeSrc: proxyWordpressMediaUrl(image.beforeSrc) ?? undefined,
+    afterSrc: proxyWordpressMediaUrl(image.afterSrc) ?? undefined,
     alt: image.alt,
   };
 }

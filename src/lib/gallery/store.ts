@@ -191,7 +191,8 @@ async function downloadRemoteImage(
   remoteUrl: string,
   folder: string,
 ): Promise<{ url: string; path: string }> {
-  const res = await fetch(remoteUrl, {
+  const { fetchWordpressUrl } = await import("@/lib/wordpress-origin");
+  const res = await fetchWordpressUrl(remoteUrl, {
     headers: {
       Accept: "image/*,*/*",
       "User-Agent":

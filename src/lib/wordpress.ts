@@ -1,6 +1,7 @@
 import type { GalleryItem } from "@/content/gallery";
 import { firstImageSrc, stripHtml } from "@/lib/blog/sanitize";
 import { getBlogPostByWpId, upsertImportedPost } from "@/lib/blog/store";
+import { fetchWordpressUrl } from "@/lib/wordpress-origin";
 
 const WP_API =
   process.env.WORDPRESS_API_URL?.replace(/\/$/, "") ??
@@ -100,9 +101,8 @@ async function fetchMediaPage(page: number): Promise<{
     "id,slug,title,alt_text,source_url,mime_type,media_details",
   );
 
-  const res = await fetch(url.toString(), {
+  const res = await fetchWordpressUrl(url.toString(), {
     headers: WP_FETCH_HEADERS,
-    next: { revalidate: 3600, tags: ["wordpress-media"] },
   });
 
   if (!res.ok) {
@@ -159,9 +159,8 @@ async function fetchPostsPage(page: number): Promise<{
     "id,slug,status,date,modified,title,excerpt,content,featured_media",
   );
 
-  const res = await fetch(url.toString(), {
+  const res = await fetchWordpressUrl(url.toString(), {
     headers: WP_FETCH_HEADERS,
-    cache: "no-store",
   });
 
   if (!res.ok) {
@@ -177,9 +176,8 @@ async function fetchMediaUrl(mediaId: number): Promise<string | null> {
   if (!mediaId) return null;
   const url = new URL(`${WP_API}/media/${mediaId}`);
   url.searchParams.set("_fields", "source_url,media_details");
-  const res = await fetch(url.toString(), {
+  const res = await fetchWordpressUrl(url.toString(), {
     headers: WP_FETCH_HEADERS,
-    cache: "no-store",
   });
   if (!res.ok) return null;
   const media = (await res.json()) as WpMedia;
