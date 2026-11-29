@@ -4,7 +4,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { ContactForm } from "@/components/shared/ContactForm";
 import { CTASection } from "@/components/shared/CTASection";
-import { siteConfig } from "@/content/site";
+import { getLocalizedAddress, siteConfig } from "@/content/site";
 import { buildPageMetadata } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 
@@ -31,6 +31,7 @@ export default async function ContactPage({
   setRequestLocale(locale);
   const t = await getTranslations("contactPage");
   const tFooter = await getTranslations("footer");
+  const address = getLocalizedAddress(locale);
 
   return (
     <>
@@ -78,9 +79,9 @@ export default async function ContactPage({
                 <p className="mt-2 text-sm text-muted">
                   {siteConfig.name}
                   <br />
-                  {siteConfig.address.line1}
+                  {address.line1}
                   <br />
-                  {siteConfig.address.line2}
+                  {address.line2}
                 </p>
               </GlassPanel>
               <GlassPanel>

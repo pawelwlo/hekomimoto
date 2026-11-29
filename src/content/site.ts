@@ -11,6 +11,12 @@ export const siteConfig = {
     country: "Polska",
     full: "Ul. Obornicka 344, 60-689 Poznań",
   },
+  addressEn: {
+    line1: "Obornicka Street 344",
+    line2: "60-689 Poznań",
+    country: "Poland",
+    full: "Obornicka Street 344, 60-689 Poznań, Poland",
+  },
   mapsEmbedUrl:
     "https://maps.google.com/maps?q=Ul.+Obornicka+344,+60-689+Pozna%C5%84&t=&z=15&ie=UTF8&iwloc=&output=embed",
   mapsLink:
@@ -46,3 +52,7 @@ export const serviceRoutes = [
   { href: "/services/vandalism", key: "vandalism" },
   { href: "/services/mobile", key: "mobile" },
 ] as const;
+
+export function getLocalizedAddress(locale: string) {
+  return locale === "en" ? siteConfig.addressEn : siteConfig.address;
+}

@@ -1,4 +1,4 @@
-import { siteConfig } from "@/content/site";
+import { getLocalizedAddress, siteConfig } from "@/content/site";
 import { formatWarsawDateTime } from "@/lib/booking/time";
 import type { Booking } from "@/lib/booking/types";
 import {
@@ -168,6 +168,7 @@ export async function emailCustomerConfirmation(booking: Booking) {
 
   const isEn = booking.locale === "en";
   const when = formatWarsawDateTime(booking.startAt, booking.locale);
+  const address = getLocalizedAddress(isEn ? "en" : "pl");
 
   const text = isEn
     ? [
@@ -176,7 +177,7 @@ export async function emailCustomerConfirmation(booking: Booking) {
         "Your Hekomimoto appointment is confirmed.",
         `Date & time: ${when}`,
         "",
-        `Address: ${siteConfig.address.full}`,
+        `Address: ${address.full}`,
         `Phone: ${siteConfig.phone}`,
         "",
         `To cancel or change the appointment, call ${siteConfig.phone} or reply to this message.`,
@@ -190,7 +191,7 @@ export async function emailCustomerConfirmation(booking: Booking) {
         "Twoja wizyta w Hekomimoto jest potwierdzona.",
         `Termin: ${when}`,
         "",
-        `Adres: ${siteConfig.address.full}`,
+        `Adres: ${address.full}`,
         `Telefon: ${siteConfig.phone}`,
         "",
         `Aby odwołać lub zmienić termin, zadzwoń: ${siteConfig.phone} lub odpowiedz na tę wiadomość.`,
@@ -210,7 +211,7 @@ export async function emailCustomerConfirmation(booking: Booking) {
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
           ${emailRows([
             ["Date & time", escapeHtml(when)],
-            ["Address", escapeHtml(siteConfig.address.full)],
+            ["Address", escapeHtml(address.full)],
             ["Phone", emailLink(siteConfig.phoneHref, siteConfig.phone)],
           ])}
         </table>
@@ -225,7 +226,7 @@ export async function emailCustomerConfirmation(booking: Booking) {
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
           ${emailRows([
             ["Termin", escapeHtml(when)],
-            ["Adres", escapeHtml(siteConfig.address.full)],
+            ["Adres", escapeHtml(address.full)],
             ["Telefon", emailLink(siteConfig.phoneHref, siteConfig.phone)],
           ])}
         </table>
@@ -331,6 +332,7 @@ export async function emailCustomerReschedule(
     previous.startAt,
     booking.locale,
   );
+  const address = getLocalizedAddress(isEn ? "en" : "pl");
 
   const text = isEn
     ? [
@@ -340,7 +342,7 @@ export async function emailCustomerReschedule(
         `Previous: ${previousWhen}`,
         `New date & time: ${when}`,
         "",
-        `Address: ${siteConfig.address.full}`,
+        `Address: ${address.full}`,
         `Phone: ${siteConfig.phone}`,
         "",
         `To cancel or change again, call ${siteConfig.phone} or reply to this message.`,
@@ -354,7 +356,7 @@ export async function emailCustomerReschedule(
         `Poprzedni termin: ${previousWhen}`,
         `Nowy termin: ${when}`,
         "",
-        `Adres: ${siteConfig.address.full}`,
+        `Adres: ${address.full}`,
         `Telefon: ${siteConfig.phone}`,
         "",
         `Aby odwołać lub zmienić termin, zadzwoń: ${siteConfig.phone} lub odpowiedz na tę wiadomość.`,
@@ -374,7 +376,7 @@ export async function emailCustomerReschedule(
           ${emailRows([
             ["Previous", escapeHtml(previousWhen)],
             ["New date & time", escapeHtml(when)],
-            ["Address", escapeHtml(siteConfig.address.full)],
+            ["Address", escapeHtml(address.full)],
             ["Phone", emailLink(siteConfig.phoneHref, siteConfig.phone)],
           ])}
         </table>
@@ -389,7 +391,7 @@ export async function emailCustomerReschedule(
           ${emailRows([
             ["Poprzedni termin", escapeHtml(previousWhen)],
             ["Nowy termin", escapeHtml(when)],
-            ["Adres", escapeHtml(siteConfig.address.full)],
+            ["Adres", escapeHtml(address.full)],
             ["Telefon", emailLink(siteConfig.phoneHref, siteConfig.phone)],
           ])}
         </table>

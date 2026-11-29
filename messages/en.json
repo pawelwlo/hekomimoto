@@ -18,7 +18,7 @@
     },
     "contact": {
       "title": "Contact | Hekomimoto Poznań — free quote",
-      "description": "Contact Hekomimoto. Ul. Obornicka 344, Poznań. Phone: +48 601 416 332. Send photos for a quote."
+      "description": "Contact Hekomimoto. Obornicka Street 344, Poznań. Phone: +48 601 416 332. Send photos for a quote."
     },
     "booking": {
       "title": "Book an appointment | Hekomimoto Poznań",
@@ -97,7 +97,7 @@
     "services": "Services",
     "company": "Company",
     "contact": "Contact",
-    "hours": "Business hours",
+    "hours": "Opening hours",
     "weekdays": "Monday – Friday",
     "saturday": "Saturday",
     "sunday": "Sunday",
@@ -280,7 +280,7 @@
   "finalCta": {
     "title": "Request a free quote",
     "subtitle": "Send damage photos, we’ll reply as soon as possible. Or contact us by phone.",
-    "emergency": "Urgent? Call - we’re available during business hours."
+    "emergency": "Urgent? Call - we’re available during opening hours."
   },
   "galleryPage": {
     "title": "Work gallery",
@@ -310,7 +310,7 @@
     "missionTitle": "Mission",
     "mission": "Deliver dealer-level PDR: clear quotes, on-time delivery and results that speak for themselves.",
     "workshopTitle": "Workshop",
-    "workshop": "Our base at Ul. Obornicka 344 in Poznań is set up for precise PDR. We also travel to clients on request.",
+    "workshop": "Our base at Obornicka Street 344 in Poznań is set up for precise PDR. We also travel to clients on request.",
     "workshopImageAlt": "Hekomimoto workshop — paintless dent repair (PDR)",
     "teamTitle": "Team",
     "teamNote": "Team photos — placeholder for client assets."
@@ -322,7 +322,7 @@
     "phoneTitle": "Phone",
     "emailTitle": "Email",
     "addressTitle": "Address",
-    "hoursTitle": "Business hours",
+    "hoursTitle": "Opening hours",
     "mapTitle": "How to find us",
     "emergencyTitle": "Urgent quote",
     "emergencyText": "After hail or major damage — send photos immediately or call. We prioritise urgent requests."
@@ -362,7 +362,7 @@
     "sections": {
       "controller": {
         "title": "1. Data controller",
-        "p1": "The controller of personal data is Hekomimoto, Ul. Obornicka 344, 60-689 Poznań, Poland.",
+        "p1": "The controller of personal data is Hekomimoto, Obornicka Street 344, 60-689 Poznań, Poland.",
         "p2": "Privacy contact: kontakt@hekomimoto.com, phone +48 601 416 332."
       },
       "scope": {
@@ -410,7 +410,7 @@
       },
       "contact": {
         "title": "10. Contact",
-        "p1": "Privacy / GDPR questions: kontakt@hekomimoto.com or phone +48 601 416 332. Postal address: Ul. Obornicka 344, 60-689 Poznań, Poland."
+        "p1": "Privacy / GDPR questions: kontakt@hekomimoto.com or phone +48 601 416 332. Postal address: Obornicka Street 344, 60-689 Poznań, Poland."
       }
     }
   },

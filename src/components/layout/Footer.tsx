@@ -1,7 +1,7 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { MapPin, Mail, Phone } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { serviceRoutes, siteConfig } from "@/content/site";
+import { getLocalizedAddress, serviceRoutes, siteConfig } from "@/content/site";
 import { InstagramIcon } from "@/components/ui/InstagramIcon";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 
@@ -10,6 +10,8 @@ export async function Footer() {
   const tNav = await getTranslations("nav");
   const tServices = await getTranslations("services");
   const tCta = await getTranslations("cta");
+  const locale = await getLocale();
+  const address = getLocalizedAddress(locale);
   const year = new Date().getFullYear();
 
   return (
@@ -82,9 +84,9 @@ export async function Footer() {
               <span>
                 {siteConfig.name}
                 <br />
-                {siteConfig.address.line1}
+                {address.line1}
                 <br />
-                {siteConfig.address.line2}
+                {address.line2}
               </span>
             </li>
           </ul>

@@ -1,4 +1,4 @@
-import { siteConfig } from "@/content/site";
+import { getLocalizedAddress, siteConfig } from "@/content/site";
 
 /** Absolute asset base — prefer live App Hosting until hekomimoto.com serves this app. */
 function assetBase() {
@@ -56,11 +56,9 @@ export function brandedEmailHtml({
 }: BrandedEmailInput) {
   const logoUrl = `${assetBase()}/ikona-3.png`;
   const siteUrl = siteConfig.url;
+  const address = getLocalizedAddress(lang === "en" ? "en" : "pl");
   const note =
-    footerNote ??
-    (lang === "en"
-      ? `${siteConfig.address.full} · ${siteConfig.phone}`
-      : `${siteConfig.address.full} · ${siteConfig.phone}`);
+    footerNote ?? `${address.full} · ${siteConfig.phone}`;
 
   return `<!DOCTYPE html>
 <html lang="${lang}">
