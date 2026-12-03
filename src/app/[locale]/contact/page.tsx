@@ -5,6 +5,7 @@ import { GlassPanel } from "@/components/ui/GlassPanel";
 import { ContactForm } from "@/components/shared/ContactForm";
 import { CTASection } from "@/components/shared/CTASection";
 import { getLocalizedAddress, siteConfig } from "@/content/site";
+import { TrackedExternalLink } from "@/components/shared/TrackedExternalLink";
 import { buildPageMetadata } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 
@@ -52,24 +53,26 @@ export default async function ContactPage({
                   <Phone className="h-4 w-4 text-accent" />
                   {t("phoneTitle")}
                 </h3>
-                <a
+                <TrackedExternalLink
+                  contactMethod="phone"
                   href={siteConfig.phoneHref}
                   className="mt-2 block text-lg text-accent hover:underline"
                 >
                   {siteConfig.phone}
-                </a>
+                </TrackedExternalLink>
               </GlassPanel>
               <GlassPanel>
                 <h3 className="flex items-center gap-2 font-semibold text-white">
                   <Mail className="h-4 w-4 text-accent" />
                   {t("emailTitle")}
                 </h3>
-                <a
+                <TrackedExternalLink
+                  contactMethod="email"
                   href={siteConfig.emailHref}
                   className="mt-2 block text-accent hover:underline"
                 >
                   {siteConfig.email}
-                </a>
+                </TrackedExternalLink>
               </GlassPanel>
               <GlassPanel>
                 <h3 className="flex items-center gap-2 font-semibold text-white">

@@ -39,6 +39,7 @@ yarn-error.log*
 # Firebase Admin service account keys (never commit)
 service-account.json
 *-firebase-adminsdk-*.json
+hekomimoto-*.json
 
 # vercel
 .vercel

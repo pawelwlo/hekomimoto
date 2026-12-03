@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Loader2, LogOut, Trash2 } from "lucide-react";
+import { AdminAnalyticsPanel } from "@/components/admin/AdminAnalyticsPanel";
 import { AdminBlogPanel } from "@/components/admin/AdminBlogPanel";
 import { AdminGalleryPanel } from "@/components/admin/AdminGalleryPanel";
 import { Button } from "@/components/ui/Button";
@@ -25,7 +26,7 @@ const SLOT_STATUS_LABELS: Record<SlotStatus, string> = {
   booked: "zarezerwowany",
 };
 
-type AdminTab = "calendar" | "blog" | "gallery";
+type AdminTab = "calendar" | "blog" | "gallery" | "analytics";
 type CalendarSubTab = "hours" | "pending" | "confirmed";
 
 const CALENDAR_SUBTABS: Array<{ id: CalendarSubTab; label: string }> = [
@@ -429,7 +430,9 @@ export function AdminPanel() {
                   : "Zmieniaj lub odwołuj potwierdzone wizyty."
               : tab === "blog"
                 ? "Twórz, edytuj i usuwaj wpisy na blogu."
-                : "Dodawaj, edytuj i usuwaj zdjęcia w galerii."}
+                : tab === "gallery"
+                  ? "Dodawaj, edytuj i usuwaj zdjęcia w galerii."
+                  : "Ruch strony, źródła i metody kontaktu (GA4)."}
           </p>
         </div>
         <Button variant="secondary" onClick={logout}>
@@ -485,10 +488,25 @@ export function AdminPanel() {
         >
           Galeria
         </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "analytics"}
+          className={cn(
+            "rounded-lg px-4 py-2 text-sm font-semibold transition-colors",
+            tab === "analytics"
+              ? "bg-accent text-white"
+              : "text-muted hover:bg-white/5 hover:text-white",
+          )}
+          onClick={() => setTab("analytics")}
+        >
+          Analytics
+        </button>
       </div>
 
       {tab === "blog" ? <AdminBlogPanel /> : null}
       {tab === "gallery" ? <AdminGalleryPanel /> : null}
+      {tab === "analytics" ? <AdminAnalyticsPanel /> : null}
 
       {tab === "calendar" ? (
         <>

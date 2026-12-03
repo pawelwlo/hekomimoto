@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { MessageCircle, Phone } from "lucide-react";
 import { siteConfig } from "@/content/site";
 import { useQuoteWidget } from "@/components/providers/QuoteWidgetProvider";
+import { TrackedExternalLink } from "@/components/shared/TrackedExternalLink";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -26,12 +27,17 @@ export function CTASection({ title, subtitle }: CTASectionProps) {
           <Button size="lg" onClick={open}>
             {tCta("sendPhotos")}
           </Button>
-          <a href={siteConfig.phoneHref}>
+          <TrackedExternalLink contactMethod="phone" href={siteConfig.phoneHref}>
             <Button size="lg" variant="secondary" leftIcon={<Phone className="h-4 w-4" />}>
               {tCta("callNow")}
             </Button>
-          </a>
-          <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer">
+          </TrackedExternalLink>
+          <TrackedExternalLink
+            contactMethod="whatsapp"
+            href={siteConfig.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <Button
               size="lg"
               variant="outline"
@@ -39,15 +45,16 @@ export function CTASection({ title, subtitle }: CTASectionProps) {
             >
               {tCta("whatsapp")}
             </Button>
-          </a>
+          </TrackedExternalLink>
         </div>
         <p className="mt-6 text-sm text-muted">{t("emergency")}</p>
-        <a
+        <TrackedExternalLink
+          contactMethod="phone"
           href={siteConfig.phoneHref}
           className="mt-2 inline-block text-lg font-semibold text-accent hover:underline"
         >
           {siteConfig.phone}
-        </a>
+        </TrackedExternalLink>
       </div>
     </section>
   );

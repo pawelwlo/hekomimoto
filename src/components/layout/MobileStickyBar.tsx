@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { ChevronDown, MessageCircle, Menu, Phone, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { navItems, serviceRoutes, siteConfig } from "@/content/site";
+import { TrackedExternalLink } from "@/components/shared/TrackedExternalLink";
 import { useQuoteWidget } from "@/components/providers/QuoteWidgetProvider";
 import { cn } from "@/lib/utils";
 
@@ -117,14 +118,16 @@ export function MobileStickyBar() {
 
       <div className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-background/95 backdrop-blur-xl md:hidden">
         <div className="grid grid-cols-3 gap-1 px-2 py-2">
-          <a
+          <TrackedExternalLink
+            contactMethod="phone"
             href={siteConfig.phoneHref}
             className="flex flex-col items-center gap-1 rounded-xl py-2 text-xs font-medium text-white hover:bg-white/5"
           >
             <Phone className="h-5 w-5 text-accent" />
             {t("call")}
-          </a>
-          <a
+          </TrackedExternalLink>
+          <TrackedExternalLink
+            contactMethod="whatsapp"
             href={siteConfig.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
@@ -132,7 +135,7 @@ export function MobileStickyBar() {
           >
             <MessageCircle className="h-5 w-5 text-accent" />
             {t("whatsapp")}
-          </a>
+          </TrackedExternalLink>
           <button
             type="button"
             onClick={() =>

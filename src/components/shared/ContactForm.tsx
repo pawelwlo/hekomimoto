@@ -12,6 +12,7 @@ import {
   type ImageReject,
   type ImageRejectReason,
 } from "@/lib/image-upload";
+import { trackGenerateLead } from "@/lib/analytics/track";
 import { cn } from "@/lib/utils";
 
 type ContactFormProps = {
@@ -120,6 +121,7 @@ export function ContactForm({
         setFieldError(messageForApiImageError(data ?? {}));
         return;
       }
+      trackGenerateLead("contact_form");
       setStatus("success");
       setName("");
       setPhone("");

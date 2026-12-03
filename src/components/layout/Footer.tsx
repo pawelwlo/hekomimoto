@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { MapPin, Mail, Phone } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { getLocalizedAddress, serviceRoutes, siteConfig } from "@/content/site";
+import { TrackedExternalLink } from "@/components/shared/TrackedExternalLink";
 import { InstagramIcon } from "@/components/ui/InstagramIcon";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 
@@ -62,22 +63,24 @@ export async function Footer() {
           </h3>
           <ul className="mt-4 space-y-3 text-sm text-muted">
             <li>
-              <a
+              <TrackedExternalLink
+                contactMethod="phone"
                 href={siteConfig.phoneHref}
                 className="inline-flex items-center gap-2 hover:text-accent"
               >
                 <Phone className="h-4 w-4 text-accent" />
                 {siteConfig.phone}
-              </a>
+              </TrackedExternalLink>
             </li>
             <li>
-              <a
+              <TrackedExternalLink
+                contactMethod="email"
                 href={siteConfig.emailHref}
                 className="inline-flex items-center gap-2 hover:text-accent"
               >
                 <Mail className="h-4 w-4 text-accent" />
                 {siteConfig.email}
-              </a>
+              </TrackedExternalLink>
             </li>
             <li className="inline-flex items-start gap-2">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />

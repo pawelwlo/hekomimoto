@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { Phone } from "lucide-react";
 import { siteConfig } from "@/content/site";
 import { useQuoteWidget } from "@/components/providers/QuoteWidgetProvider";
+import { TrackedExternalLink } from "@/components/shared/TrackedExternalLink";
 import { Button } from "@/components/ui/Button";
 
 export function HeroCTAs() {
@@ -15,7 +16,7 @@ export function HeroCTAs() {
       <Button size="lg" onClick={open}>
         {tCta("sendPhotos")}
       </Button>
-      <a href={siteConfig.phoneHref}>
+      <TrackedExternalLink contactMethod="phone" href={siteConfig.phoneHref}>
         <Button
           size="lg"
           variant="secondary"
@@ -24,7 +25,7 @@ export function HeroCTAs() {
         >
           {tCta("callNow")}
         </Button>
-      </a>
+      </TrackedExternalLink>
     </div>
   );
 }

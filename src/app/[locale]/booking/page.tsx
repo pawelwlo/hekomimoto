@@ -4,6 +4,7 @@ import { BookingCalendar } from "@/components/booking/BookingCalendar";
 import { CTASection } from "@/components/shared/CTASection";
 import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/content/site";
+import { TrackedExternalLink } from "@/components/shared/TrackedExternalLink";
 import { buildPageMetadata } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 
@@ -38,12 +39,13 @@ export default async function BookingPage({
             title={t("title")}
             subtitle={t.rich("subtitle", {
               phone: (chunks) => (
-                <a
+                <TrackedExternalLink
+                  contactMethod="phone"
                   href={siteConfig.phoneHref}
                   className="font-medium text-white underline decoration-accent/60 underline-offset-2 transition-colors hover:text-accent"
                 >
                   {chunks}
-                </a>
+                </TrackedExternalLink>
               ),
               contact: (chunks) => (
                 <Link

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { ChevronDown, Menu, Phone } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { navItems, serviceRoutes, siteConfig } from "@/content/site";
+import { TrackedExternalLink } from "@/components/shared/TrackedExternalLink";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
@@ -192,13 +193,14 @@ export function Navbar() {
             ) : null}
           </div>
 
-          <a
+          <TrackedExternalLink
+            contactMethod="phone"
             href={siteConfig.phoneHref}
             className="inline-flex items-center gap-2 text-sm font-medium text-white transition-colors hover:text-accent"
           >
             <Phone className="h-4 w-4 text-accent" aria-hidden />
             {siteConfig.phone}
-          </a>
+          </TrackedExternalLink>
         </div>
       </div>
     </header>
