@@ -1,5 +1,8 @@
 export const siteConfig = {
   name: "Hekomimoto",
+  legalName: "Łukasz Włodarczyk Hekomimoto",
+  ownerName: "Łukasz Włodarczyk",
+  nip: "7792165819",
   phone: "+48 601 416 332",
   phoneHref: "tel:+48601416332",
   whatsapp: "https://wa.me/48601416332",

@@ -6,8 +6,8 @@ import type { Locale } from "@/i18n/routing";
 const SECTIONS = [
   { key: "controller", paragraphs: ["p1", "p2"] },
   { key: "scope", paragraphs: ["p1", "p2", "p3"] },
-  { key: "purposes", paragraphs: ["p1", "p2", "p3"] },
-  { key: "cookies", paragraphs: ["p1", "p2", "p3"] },
+  { key: "purposes", paragraphs: ["p1", "p2", "p3", "p4"] },
+  { key: "cookies", paragraphs: ["p1", "p2", "p3", "p4"] },
   { key: "recipients", paragraphs: ["p1", "p2"] },
   { key: "retention", paragraphs: ["p1", "p2", "p3"] },
   { key: "rights", paragraphs: ["p1", "p2", "p3"] },

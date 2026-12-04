@@ -3,14 +3,12 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import localFont from "next/font/local";
 import { Outfit, Montserrat } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
 import { routing } from "@/i18n/routing";
 import { QuoteWidgetProvider } from "@/components/providers/QuoteWidgetProvider";
 import { DeferredChrome } from "@/components/providers/DeferredChrome";
-import {
-  GoogleTagManagerHead,
-  GoogleTagManagerNoscript,
-} from "@/components/providers/GoogleTagManager";
+import { GoogleTagManagerConsentDefault } from "@/components/providers/GoogleTagManager";
+import { ConsentGatedTags } from "@/components/providers/ConsentGatedTags";
+import { Analytics } from "@vercel/analytics/next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileStickyBar } from "@/components/layout/MobileStickyBar";
@@ -71,7 +69,7 @@ export default async function LocaleLayout({
       className={`${usuzi.variable} ${outfit.variable} ${montserrat.variable}`}
     >
       <head>
-        <GoogleTagManagerHead />
+        <GoogleTagManagerConsentDefault />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -80,7 +78,6 @@ export default async function LocaleLayout({
         />
       </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
-        <GoogleTagManagerNoscript />
         <NextIntlClientProvider messages={messages}>
           <QuoteWidgetProvider>
             <a href="#main" className="skip-link">
@@ -91,9 +88,12 @@ export default async function LocaleLayout({
             <Footer />
             <MobileStickyBar />
             <DeferredChrome />
+            <ConsentGatedTags />
+            {/* Cookieless Vercel Web Analytics — disclosed in privacy policy */}
             <Analytics />
             <div className="sr-only" aria-hidden>
-              {siteConfig.phone} · {siteConfig.email}
+              {siteConfig.legalName} · {siteConfig.ownerName} · NIP{" "}
+              {siteConfig.nip} · {siteConfig.phone} · {siteConfig.email}
             </div>
           </QuoteWidgetProvider>
         </NextIntlClientProvider>

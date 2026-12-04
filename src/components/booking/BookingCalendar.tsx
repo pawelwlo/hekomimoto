@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, Loader2, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { PhotoAddButtons } from "@/components/shared/PhotoAddButtons";
+import { Link } from "@/i18n/navigation";
 import {
   MAX_IMAGE_FILES,
   pickImageFiles,
@@ -387,9 +388,22 @@ export function BookingCalendar() {
           <p className="mt-4 text-sm text-gold">{t("success")}</p>
         ) : null}
 
+        <p className="mt-4 text-xs text-muted">
+          {t.rich("privacy", {
+            privacy: (chunks) => (
+              <Link
+                href="/privacy"
+                className="font-medium text-accent underline-offset-2 hover:underline"
+              >
+                {chunks}
+              </Link>
+            ),
+          })}
+        </p>
+
         <Button
           type="submit"
-          className="mt-6 w-full"
+          className="mt-4 w-full"
           disabled={status === "sending"}
         >
           {status === "sending" ? (

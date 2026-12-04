@@ -5,10 +5,16 @@ export function localBusinessJsonLd() {
     "@context": "https://schema.org",
     "@type": "AutoRepair",
     name: siteConfig.name,
+    legalName: siteConfig.legalName,
     image: `${siteConfig.url}/og-default.jpg`,
     url: siteConfig.url,
     telephone: siteConfig.phone,
     email: siteConfig.email,
+    taxID: siteConfig.nip,
+    founder: {
+      "@type": "Person",
+      name: siteConfig.ownerName,
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: siteConfig.address.line1,

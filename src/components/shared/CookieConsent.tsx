@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import {
+  COOKIE_SETTINGS_EVENT,
   getCookieConsent,
   setCookieConsent,
   type CookieConsent as ConsentValue,
@@ -17,12 +18,25 @@ export function CookieConsent() {
 
   useEffect(() => {
     setVisible(getCookieConsent() === null);
+
+    function onOpenSettings() {
+      setVisible(true);
+    }
+
+    window.addEventListener(COOKIE_SETTINGS_EVENT, onOpenSettings);
+    return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, onOpenSettings);
   }, []);
 
   function choose(value: ConsentValue) {
+    const previous = getCookieConsent();
     setCookieConsent(value);
     updateGtmConsent(value === "accepted");
     setVisible(false);
+
+    // If marketing tags were already loaded and user withdraws, reload to stop them.
+    if (previous === "accepted" && value === "declined") {
+      window.location.reload();
+    }
   }
 
   if (!visible) return null;
@@ -56,6 +70,7 @@ export function CookieConsent() {
         <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:gap-2">
           <Button
             size="lg"
+            variant="outline"
             className="min-h-12 w-full shrink-0 sm:flex-1"
             onClick={() => choose("accepted")}
           >
@@ -63,8 +78,8 @@ export function CookieConsent() {
           </Button>
           <Button
             size="lg"
-            className="min-h-12 w-full shrink-0 sm:flex-1"
             variant="outline"
+            className="min-h-12 w-full shrink-0 sm:flex-1"
             onClick={() => choose("declined")}
           >
             {t("decline")}

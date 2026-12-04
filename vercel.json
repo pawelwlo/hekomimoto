@@ -2,7 +2,25 @@
   "redirects": [
     {
       "source": "/:path*",
+      "has": [
+        { "type": "host", "value": "hekomimoto.com" },
+        { "type": "header", "key": "x-forwarded-proto", "value": "http" }
+      ],
+      "destination": "https://www.hekomimoto.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
       "has": [{ "type": "host", "value": "hekomimoto.com" }],
+      "destination": "https://www.hekomimoto.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        { "type": "host", "value": "www.hekomimoto.com" },
+        { "type": "header", "key": "x-forwarded-proto", "value": "http" }
+      ],
       "destination": "https://www.hekomimoto.com/:path*",
       "permanent": true
     }

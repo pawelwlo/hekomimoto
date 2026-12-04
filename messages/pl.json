@@ -87,10 +87,15 @@
   },
   "cookies": {
     "title": "Pliki cookies",
-    "description": "Używamy plików cookies, aby strona działała poprawnie oraz — za Twoją zgodą — do analizy ruchu i remarketingu (Google Tag Manager / Analytics). Możesz zaakceptować lub odrzucić cookies marketingowe i analityczne. Szczegóły: <privacy>polityka prywatności</privacy>.",
+    "description": "Używamy plików cookies, aby strona działała poprawnie oraz — za Twoją zgodą — do analizy ruchu i remarketingu (Google Tag Manager / Analytics / Ads) oraz mapy Google. Możesz zaakceptować lub odrzucić cookies marketingowe i analityczne. Szczegóły: <privacy>polityka prywatności</privacy>.",
     "accept": "Akceptuję",
     "decline": "Odrzuć",
     "privacy": "Polityka prywatności"
+  },
+  "mapConsent": {
+    "hint": "Mapa Google ładuje się dopiero po zgodzie na cookies lub po kliknięciu poniżej.",
+    "load": "Załaduj mapę",
+    "openExternal": "Otwórz w Google Maps"
   },
   "footer": {
     "tagline": "Profesjonalne usuwanie wgnieceń bez lakierowania w Poznaniu.",
@@ -105,7 +110,8 @@
     "map": "Mapa",
     "rights": "Wszelkie prawa zastrzeżone.",
     "follow": "Śledź nas",
-    "privacy": "Polityka prywatności"
+    "privacy": "Polityka prywatności",
+    "cookieSettings": "Ustawienia cookies"
   },
   "hero": {
     "headline": "Profesjonalne usuwanie wgnieceń metodą <gold>PDR</gold>",
@@ -353,16 +359,16 @@
     "error": "Nie udało się wysłać. Spróbuj ponownie lub zadzwoń.",
     "required": "To pole jest wymagane.",
     "invalidPhone": "Podaj prawidłowy numer telefonu.",
-    "privacy": "Wysyłając formularz, zgadzasz się na kontakt w sprawie wyceny. Szczegóły w <privacy>polityce prywatności</privacy>."
+    "privacy": "Twoje dane wykorzystamy wyłącznie do odpowiedzi na to zapytanie. Szczegóły w <privacy>polityce prywatności</privacy>."
   },
   "privacyPage": {
     "title": "Polityka prywatności",
-    "updated": "Ostatnia aktualizacja: 28 listopada 2026 r.",
-    "intro": "Niniejsza polityka wyjaśnia, jak Hekomimoto przetwarza dane osobowe użytkowników strony hekomimoto.com oraz osób korzystających z formularzy wyceny i rezerwacji, zgodnie z RODO (rozporządzenie UE 2016/679).",
+    "updated": "Ostatnia aktualizacja: 5 grudnia 2026 r.",
+    "intro": "Niniejsza polityka wyjaśnia, jak Łukasz Włodarczyk Hekomimoto przetwarza dane osobowe użytkowników strony hekomimoto.com oraz osób korzystających z formularzy wyceny i rezerwacji, zgodnie z RODO (rozporządzenie UE 2016/679).",
     "sections": {
       "controller": {
         "title": "1. Administrator danych",
-        "p1": "Administratorem danych osobowych jest Hekomimoto, Ul. Obornicka 344, 60-689 Poznań, Polska.",
+        "p1": "Administratorem danych osobowych jest Łukasz Włodarczyk prowadzący działalność gospodarczą pod firmą Łukasz Włodarczyk Hekomimoto, Ul. Obornicka 344, 60-689 Poznań, Polska, NIP 7792165819.",
         "p2": "Kontakt w sprawach ochrony danych: kontakt@hekomimoto.com, telefon +48 601 416 332."
       },
       "scope": {
@@ -375,18 +381,20 @@
         "title": "3. Cele i podstawy prawne",
         "p1": "Obsługa zapytań o wycenę, rezerwacji terminów oraz kontakt zwrotny — art. 6 ust. 1 lit. b RODO (działania przed zawarciem umowy / wykonanie usługi) oraz lit. f (prawnie uzasadniony interes administratora polegający na prowadzeniu działalności i komunikacji z klientami).",
         "p2": "Wysyłka wiadomości e-mail związanych ze zgłoszeniem lub rezerwacją (w tym potwierdzenia) — te same podstawy.",
-        "p3": "Analiza ruchu i remarketing (Google Tag Manager / Google Analytics oraz powiązane tagi marketingowe) — wyłącznie po wyrażeniu zgody, art. 6 ust. 1 lit. a RODO. Zgodę możesz wycofać w każdej chwili, zmieniając wybór w banerze cookies (wyczyść dane lokalne przeglądarki dla tej witryny lub skontaktuj się z nami)."
+        "p3": "Analiza ruchu i remarketing (Google Tag Manager / Google Analytics / Google Ads oraz powiązane tagi marketingowe) oraz osadzona mapa Google — wyłącznie po wyrażeniu zgody, art. 6 ust. 1 lit. a RODO. Zgodę możesz wycofać w każdej chwili poprzez „Ustawienia cookies” w stopce strony.",
+        "p4": "Zbiorcza, bezciasteczkowa analityka ruchu (Vercel Web Analytics) — art. 6 ust. 1 lit. f RODO (prawnie uzasadniony interes polegający na zrozumieniu, jak działa strona, bez tworzenia profili użytkowników)."
       },
       "cookies": {
         "title": "4. Pliki cookies i podobne technologie",
         "p1": "Cookies niezbędne zapewniają podstawowe działanie strony (np. zapamiętanie wyboru języka lub stanu sesji administracyjnej). Nie wymagają zgody w zakresie niezbędnym do świadczenia usługi.",
-        "p2": "Cookies analityczne i marketingowe (m.in. za pośrednictwem Google Tag Manager / Analytics) uruchamiamy dopiero po kliknięciu „Akceptuję” w banerze. Przy wyborze „Odrzuć” nie włączamy tych narzędzi do pomiaru i remarketingu.",
-        "p3": "Twój wybór zgody zapisujemy lokalnie w przeglądarce (localStorage), aby nie pytać przy każdej wizycie."
+        "p2": "Cookies analityczne i marketingowe (m.in. Google Tag Manager, Analytics, Ads) oraz treści Google Maps uruchamiamy dopiero po kliknięciu „Akceptuję” w banerze (lub po świadomym załadowaniu mapy). Przy wyborze „Odrzuć” nie ładujemy kontenera GTM ani narzędzi pomiaru i remarketingu.",
+        "p3": "Twój wybór zgody zapisujemy lokalnie w przeglądarce (localStorage). Możesz go zmienić lub wycofać w dowolnym momencie przez link „Ustawienia cookies” w stopce.",
+        "p4": "Niezależnie od banera cookies korzystamy z Vercel Web Analytics: narzędzie nie ustawia cookies ani nie zapisuje danych w urządzeniu; zbiera zagregowane informacje o odsłonach, referrerze, przybliżonej lokalizacji oraz typie urządzenia/przeglądarki. Identyfikator wizyty jest hashem ważnym do 24 godzin i nie służy do śledzenia między stronami."
       },
       "recipients": {
         "title": "5. Odbiorcy i transfery",
-        "p1": "Dane mogą być przetwarzane przez zaufanych dostawców działających na nasze zlecenie: hosting i infrastruktura (m.in. Vercel), poczta transakcyjna (Resend), magazyn plików i baza (Google Firebase / Google Cloud) oraz — po zgodzie — Google (analityka i marketing).",
-        "p2": "Część dostawców może przetwarzać dane poza EOG (np. USA). W takich przypadkach stosowane są mechanizmy przewidziane prawem UE (m.in. standardowe klauzule umowne lub decyzje o adekwatności, jeśli mają zastosowanie)."
+        "p1": "Dane mogą być przetwarzane przez zaufanych dostawców działających na nasze zlecenie: Vercel (hosting / infrastruktura oraz Vercel Web Analytics), Resend (poczta transakcyjna), Google Firebase / Google Cloud (magazyn plików i baza). Po wyrażeniu zgody: Google (Tag Manager, Analytics, Ads) oraz Google Maps (osadzona mapa).",
+        "p2": "Część dostawców (w szczególności Vercel Inc. oraz Google LLC) ma siedziby lub centra przetwarzania w USA. Transfery poza EOG opieramy na standardowych klauzulach umownych (SCC) w umowach powierzenia oraz — w zakresie, w jakim dany podmiot uczestniczy — na unijno-amerykańskim Data Privacy Framework (decyzja o adekwatności Komisji Europejskiej)."
       },
       "retention": {
         "title": "6. Okres przechowywania",
@@ -410,7 +418,7 @@
       },
       "contact": {
         "title": "10. Kontakt",
-        "p1": "Pytania o prywatność i RODO: kontakt@hekomimoto.com lub telefonicznie +48 601 416 332. Adres korespondencyjny: Ul. Obornicka 344, 60-689 Poznań."
+        "p1": "Pytania o prywatność i RODO: kontakt@hekomimoto.com lub telefonicznie +48 601 416 332. Administrator: Łukasz Włodarczyk Hekomimoto, Ul. Obornicka 344, 60-689 Poznań, NIP 7792165819."
       }
     }
   },
@@ -428,6 +436,7 @@
     "success": "Dziękujemy! Termin jest oczekujący — napiszemy po potwierdzeniu.",
     "prevMonth": "Poprzedni miesiąc",
     "nextMonth": "Następny miesiąc",
+    "privacy": "Twoje dane wykorzystamy wyłącznie do obsługi tej rezerwacji i kontaktu w jej sprawie. Szczegóły w <privacy>polityce prywatności</privacy>.",
     "errors": {
       "slot": "Wybierz datę i godzinę.",
       "required": "Imię, telefon i e-mail są wymagane.",

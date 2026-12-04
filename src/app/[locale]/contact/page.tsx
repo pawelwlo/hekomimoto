@@ -5,6 +5,7 @@ import { GlassPanel } from "@/components/ui/GlassPanel";
 import { ContactForm } from "@/components/shared/ContactForm";
 import { CTASection } from "@/components/shared/CTASection";
 import { getLocalizedAddress, siteConfig } from "@/content/site";
+import { ConsentMap } from "@/components/shared/ConsentMap";
 import { TrackedExternalLink } from "@/components/shared/TrackedExternalLink";
 import { buildPageMetadata } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
@@ -111,16 +112,11 @@ export default async function ContactPage({
             <h2 className="font-display mb-4 text-xl font-semibold text-white">
               {t("mapTitle")}
             </h2>
-            {/* CLIENT: replace with branded Google Maps embed if desired */}
-            <div className="overflow-hidden rounded-2xl border border-white/10">
-              <iframe
-                title={t("mapTitle")}
-                src={siteConfig.mapsEmbedUrl}
-                className="h-72 w-full grayscale invert-[0.9] contrast-125 md:h-96"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
+            <ConsentMap
+              title={t("mapTitle")}
+              className="rounded-2xl"
+              iframeClassName="h-72 md:h-96"
+            />
           </div>
         </div>
       </section>

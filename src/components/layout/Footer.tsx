@@ -2,6 +2,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { MapPin, Mail, Phone } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { getLocalizedAddress, serviceRoutes, siteConfig } from "@/content/site";
+import { ConsentMap } from "@/components/shared/ConsentMap";
+import { CookieSettingsButton } from "@/components/shared/CookieSettingsButton";
 import { TrackedExternalLink } from "@/components/shared/TrackedExternalLink";
 import { InstagramIcon } from "@/components/ui/InstagramIcon";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
@@ -85,11 +87,15 @@ export async function Footer() {
             <li className="inline-flex items-start gap-2">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
               <span>
-                {siteConfig.name}
+                {siteConfig.legalName}
+                <br />
+                {siteConfig.ownerName}
                 <br />
                 {address.line1}
                 <br />
                 {address.line2}
+                <br />
+                NIP {siteConfig.nip}
               </span>
             </li>
           </ul>
@@ -113,15 +119,8 @@ export async function Footer() {
           <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
             {t("map")}
           </h3>
-          {/* CLIENT: replace with Google Maps embed API key / custom map if needed */}
-          <div className="mt-4 overflow-hidden rounded-xl border border-white/10">
-            <iframe
-              title={t("map")}
-              src={siteConfig.mapsEmbedUrl}
-              className="h-40 w-full grayscale invert-[0.9] contrast-125"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+          <div className="mt-4">
+            <ConsentMap title={t("map")} />
           </div>
           <a
             href={siteConfig.mapsLink}
@@ -154,6 +153,9 @@ export async function Footer() {
                   {t("privacy")}
                 </Link>
               </li>
+              <li>
+                <CookieSettingsButton className="text-sm text-muted hover:text-accent" />
+              </li>
             </ul>
           </div>
         </div>
@@ -161,10 +163,15 @@ export async function Footer() {
 
       <div className="border-t border-white/5 px-4 py-6 text-center text-xs text-muted md:px-6">
         <p>
-          © {year} {siteConfig.name}. {t("rights")}{" "}
+          © {year} {siteConfig.legalName}. {t("rights")}{" "}
           <Link href="/privacy" className="underline-offset-2 hover:text-accent hover:underline">
             {t("privacy")}
           </Link>
+          {" · "}
+          <CookieSettingsButton className="underline-offset-2 hover:text-accent hover:underline" />
+        </p>
+        <p className="mt-2">
+          {siteConfig.ownerName} · NIP {siteConfig.nip}
         </p>
         <p className="mt-2">
           <a
