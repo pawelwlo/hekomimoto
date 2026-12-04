@@ -11,6 +11,18 @@ export function localBusinessJsonLd() {
     telephone: siteConfig.phone,
     email: siteConfig.email,
     taxID: siteConfig.nip,
+    identifier: [
+      {
+        "@type": "PropertyValue",
+        name: "NIP",
+        value: siteConfig.nip,
+      },
+      {
+        "@type": "PropertyValue",
+        name: "REGON",
+        value: siteConfig.regon,
+      },
+    ],
     founder: {
       "@type": "Person",
       name: siteConfig.ownerName,

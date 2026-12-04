@@ -96,6 +96,17 @@ export async function Footer() {
                 {address.line2}
                 <br />
                 NIP {siteConfig.nip}
+                <br />
+                REGON {siteConfig.regon}
+                <br />
+                <a
+                  href={siteConfig.ceidgUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent hover:underline"
+                >
+                  {t("ceidg")}
+                </a>
               </span>
             </li>
           </ul>
@@ -171,7 +182,16 @@ export async function Footer() {
           <CookieSettingsButton className="underline-offset-2 hover:text-accent hover:underline" />
         </p>
         <p className="mt-2">
-          {siteConfig.ownerName} · NIP {siteConfig.nip}
+          {siteConfig.ownerName} · NIP {siteConfig.nip} · REGON{" "}
+          {siteConfig.regon} ·{" "}
+          <a
+            href={siteConfig.ceidgUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline-offset-2 hover:text-accent hover:underline"
+          >
+            {t("ceidg")}
+          </a>
         </p>
         <p className="mt-2">
           <a

@@ -7,6 +7,26 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: process.cwd(),
   },
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "hekomimoto.com" }],
+        destination: "https://www.hekomimoto.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/pl",
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/pl/:path*",
+        destination: "/:path*",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {

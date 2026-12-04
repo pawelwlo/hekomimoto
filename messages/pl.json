@@ -111,7 +111,8 @@
     "rights": "Wszelkie prawa zastrzeżone.",
     "follow": "Śledź nas",
     "privacy": "Polityka prywatności",
-    "cookieSettings": "Ustawienia cookies"
+    "cookieSettings": "Ustawienia cookies",
+    "ceidg": "CEIDG"
   },
   "hero": {
     "headline": "Profesjonalne usuwanie wgnieceń metodą <gold>PDR</gold>",
@@ -368,8 +369,8 @@
     "sections": {
       "controller": {
         "title": "1. Administrator danych",
-        "p1": "Administratorem danych osobowych jest Łukasz Włodarczyk prowadzący działalność gospodarczą pod firmą Łukasz Włodarczyk Hekomimoto, Ul. Obornicka 344, 60-689 Poznań, Polska, NIP 7792165819.",
-        "p2": "Kontakt w sprawach ochrony danych: kontakt@hekomimoto.com, telefon +48 601 416 332."
+        "p1": "Administratorem danych osobowych jest Łukasz Włodarczyk prowadzący działalność gospodarczą pod firmą Łukasz Włodarczyk Hekomimoto, Ul. Obornicka 344, 60-689 Poznań, Polska, NIP 7792165819, REGON 301726669 (wpis w CEIDG).",
+        "p2": "Kontakt w sprawach ochrony danych: kontakt@hekomimoto.com, telefon +48 601 416 332. Wpis w CEIDG: biznes.gov.pl (wyszukiwanie po NIP 7792165819)."
       },
       "scope": {
         "title": "2. Jakie dane zbieramy",
@@ -381,19 +382,19 @@
         "title": "3. Cele i podstawy prawne",
         "p1": "Obsługa zapytań o wycenę, rezerwacji terminów oraz kontakt zwrotny — art. 6 ust. 1 lit. b RODO (działania przed zawarciem umowy / wykonanie usługi) oraz lit. f (prawnie uzasadniony interes administratora polegający na prowadzeniu działalności i komunikacji z klientami).",
         "p2": "Wysyłka wiadomości e-mail związanych ze zgłoszeniem lub rezerwacją (w tym potwierdzenia) — te same podstawy.",
-        "p3": "Analiza ruchu i remarketing (Google Tag Manager / Google Analytics / Google Ads oraz powiązane tagi marketingowe) oraz osadzona mapa Google — wyłącznie po wyrażeniu zgody, art. 6 ust. 1 lit. a RODO. Zgodę możesz wycofać w każdej chwili poprzez „Ustawienia cookies” w stopce strony.",
+        "p3": "Analiza ruchu i remarketing (Google Tag Manager z m.in. Google Analytics G-PY3PL51R04 i Google Ads; dodatkowo Firebase Analytics / Measurement ID G-5BX1SSX752) oraz osadzona mapa Google — wyłącznie po wyrażeniu zgody, art. 6 ust. 1 lit. a RODO. Zgodę możesz wycofać w każdej chwili poprzez „Ustawienia cookies” w stopce strony.",
         "p4": "Zbiorcza, bezciasteczkowa analityka ruchu (Vercel Web Analytics) — art. 6 ust. 1 lit. f RODO (prawnie uzasadniony interes polegający na zrozumieniu, jak działa strona, bez tworzenia profili użytkowników)."
       },
       "cookies": {
         "title": "4. Pliki cookies i podobne technologie",
-        "p1": "Cookies niezbędne zapewniają podstawowe działanie strony (np. zapamiętanie wyboru języka lub stanu sesji administracyjnej). Nie wymagają zgody w zakresie niezbędnym do świadczenia usługi.",
-        "p2": "Cookies analityczne i marketingowe (m.in. Google Tag Manager, Analytics, Ads) oraz treści Google Maps uruchamiamy dopiero po kliknięciu „Akceptuję” w banerze (lub po świadomym załadowaniu mapy). Przy wyborze „Odrzuć” nie ładujemy kontenera GTM ani narzędzi pomiaru i remarketingu.",
+        "p1": "Cookies niezbędne: zapamiętanie wyboru języka (NEXT_LOCALE). Cookie sesji panelu administracyjnego (hekomimoto_admin) pojawia się wyłącznie po zalogowaniu do /admin i nie jest ustawiane zwykłym odwiedzającym. Nie wymagają zgody w zakresie niezbędnym do świadczenia usługi.",
+        "p2": "Cookies analityczne i marketingowe (m.in. Google Tag Manager, Google Analytics G-PY3PL51R04, Firebase Analytics G-5BX1SSX752, Ads) oraz treści Google Maps uruchamiamy dopiero po kliknięciu „Akceptuję” w banerze (lub po świadomym załadowaniu mapy). Przy wyborze „Odrzuć” nie ładujemy kontenera GTM ani Firebase Analytics ani narzędzi pomiaru i remarketingu.",
         "p3": "Twój wybór zgody zapisujemy lokalnie w przeglądarce (localStorage). Możesz go zmienić lub wycofać w dowolnym momencie przez link „Ustawienia cookies” w stopce.",
         "p4": "Niezależnie od banera cookies korzystamy z Vercel Web Analytics: narzędzie nie ustawia cookies ani nie zapisuje danych w urządzeniu; zbiera zagregowane informacje o odsłonach, referrerze, przybliżonej lokalizacji oraz typie urządzenia/przeglądarki. Identyfikator wizyty jest hashem ważnym do 24 godzin i nie służy do śledzenia między stronami."
       },
       "recipients": {
         "title": "5. Odbiorcy i transfery",
-        "p1": "Dane mogą być przetwarzane przez zaufanych dostawców działających na nasze zlecenie: Vercel (hosting / infrastruktura oraz Vercel Web Analytics), Resend (poczta transakcyjna), Google Firebase / Google Cloud (magazyn plików i baza). Po wyrażeniu zgody: Google (Tag Manager, Analytics, Ads) oraz Google Maps (osadzona mapa).",
+        "p1": "Dane mogą być przetwarzane przez zaufanych dostawców działających na nasze zlecenie: Vercel (hosting / infrastruktura oraz Vercel Web Analytics), Resend (poczta transakcyjna), Google Firebase / Google Cloud (magazyn plików, baza oraz — po zgodzie — Firebase Analytics). Po wyrażeniu zgody: Google (Tag Manager, Analytics, Ads) oraz Google Maps (osadzona mapa).",
         "p2": "Część dostawców (w szczególności Vercel Inc. oraz Google LLC) ma siedziby lub centra przetwarzania w USA. Transfery poza EOG opieramy na standardowych klauzulach umownych (SCC) w umowach powierzenia oraz — w zakresie, w jakim dany podmiot uczestniczy — na unijno-amerykańskim Data Privacy Framework (decyzja o adekwatności Komisji Europejskiej)."
       },
       "retention": {
@@ -418,7 +419,7 @@
       },
       "contact": {
         "title": "10. Kontakt",
-        "p1": "Pytania o prywatność i RODO: kontakt@hekomimoto.com lub telefonicznie +48 601 416 332. Administrator: Łukasz Włodarczyk Hekomimoto, Ul. Obornicka 344, 60-689 Poznań, NIP 7792165819."
+        "p1": "Pytania o prywatność i RODO: kontakt@hekomimoto.com lub telefonicznie +48 601 416 332. Administrator: Łukasz Włodarczyk Hekomimoto, Ul. Obornicka 344, 60-689 Poznań, NIP 7792165819, REGON 301726669."
       }
     }
   },

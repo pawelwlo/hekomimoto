@@ -3,6 +3,9 @@ export const siteConfig = {
   legalName: "Łukasz Włodarczyk Hekomimoto",
   ownerName: "Łukasz Włodarczyk",
   nip: "7792165819",
+  regon: "301726669",
+  ceidgUrl:
+    "https://www.biznes.gov.pl/pl/wyszukiwarka-firm/?nip=7792165819",
   phone: "+48 601 416 332",
   phoneHref: "tel:+48601416332",
   whatsapp: "https://wa.me/48601416332",

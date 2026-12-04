@@ -111,7 +111,8 @@
     "rights": "All rights reserved.",
     "follow": "Follow us",
     "privacy": "Privacy policy",
-    "cookieSettings": "Cookie settings"
+    "cookieSettings": "Cookie settings",
+    "ceidg": "CEIDG"
   },
   "hero": {
     "headline": "Professional dent repair with the <gold>PDR</gold> method",
@@ -368,8 +369,8 @@
     "sections": {
       "controller": {
         "title": "1. Data controller",
-        "p1": "The controller of personal data is Łukasz Włodarczyk, conducting business as Łukasz Włodarczyk Hekomimoto, Obornicka Street 344, 60-689 Poznań, Poland, tax ID (NIP) 7792165819.",
-        "p2": "Privacy contact: kontakt@hekomimoto.com, phone +48 601 416 332."
+        "p1": "The controller of personal data is Łukasz Włodarczyk, conducting business as Łukasz Włodarczyk Hekomimoto, Obornicka Street 344, 60-689 Poznań, Poland, tax ID (NIP) 7792165819, REGON 301726669 (CEIDG entry).",
+        "p2": "Privacy contact: kontakt@hekomimoto.com, phone +48 601 416 332. CEIDG entry: biznes.gov.pl (search by NIP 7792165819)."
       },
       "scope": {
         "title": "2. What data we collect",
@@ -381,19 +382,19 @@
         "title": "3. Purposes and legal bases",
         "p1": "Handling quote requests, appointment bookings, and follow-up contact — Article 6(1)(b) GDPR (steps prior to a contract / providing the service) and Article 6(1)(f) (legitimate interest in running the business and communicating with customers).",
         "p2": "Sending emails related to your request or booking (including confirmations) — the same bases.",
-        "p3": "Traffic measurement and remarketing (Google Tag Manager / Google Analytics / Google Ads and related marketing tags) and embedded Google Maps — only with consent, Article 6(1)(a) GDPR. You may withdraw consent at any time via “Cookie settings” in the website footer.",
+        "p3": "Traffic measurement and remarketing (Google Tag Manager with e.g. Google Analytics G-PY3PL51R04 and Google Ads; plus Firebase Analytics / Measurement ID G-5BX1SSX752) and embedded Google Maps — only with consent, Article 6(1)(a) GDPR. You may withdraw consent at any time via “Cookie settings” in the website footer.",
         "p4": "Aggregated, cookieless traffic analytics (Vercel Web Analytics) — Article 6(1)(f) GDPR (legitimate interest in understanding how the site is used, without building user profiles)."
       },
       "cookies": {
         "title": "4. Cookies and similar technologies",
-        "p1": "Necessary cookies support basic site operation (for example remembering language or an admin session). They do not require consent where strictly needed to provide the service.",
-        "p2": "Analytics and marketing cookies (including Google Tag Manager, Analytics, Ads) and Google Maps content load only after you click “Accept” on the banner (or consciously load the map). If you choose “Decline”, we do not load the GTM container or those measurement and remarketing tools.",
+        "p1": "Necessary cookies: remembering language choice (NEXT_LOCALE). An admin-panel session cookie (hekomimoto_admin) is set only after signing in to /admin and is not set for ordinary visitors. These do not require consent where strictly needed to provide the service.",
+        "p2": "Analytics and marketing cookies (including Google Tag Manager, Google Analytics G-PY3PL51R04, Firebase Analytics G-5BX1SSX752, Ads) and Google Maps content load only after you click “Accept” on the banner (or consciously load the map). If you choose “Decline”, we do not load the GTM container, Firebase Analytics, or those measurement and remarketing tools.",
         "p3": "We store your consent choice locally in the browser (localStorage). You can change or withdraw it at any time using “Cookie settings” in the footer.",
         "p4": "Separately from the cookie banner, we use Vercel Web Analytics: it does not set cookies or store data on your device; it collects aggregated page views, referrer, approximate location, and device/browser type. The visitor identifier is a hash that expires after 24 hours and is not used for cross-site tracking."
       },
       "recipients": {
         "title": "5. Recipients and transfers",
-        "p1": "Data may be processed by trusted processors acting for us: Vercel (hosting / infrastructure and Vercel Web Analytics), Resend (transactional email), Google Firebase / Google Cloud (file storage and database). With consent: Google (Tag Manager, Analytics, Ads) and Google Maps (embedded map).",
+        "p1": "Data may be processed by trusted processors acting for us: Vercel (hosting / infrastructure and Vercel Web Analytics), Resend (transactional email), Google Firebase / Google Cloud (file storage, database, and — with consent — Firebase Analytics). With consent: Google (Tag Manager, Analytics, Ads) and Google Maps (embedded map).",
         "p2": "Some providers (in particular Vercel Inc. and Google LLC) have establishments or processing locations in the USA. Transfers outside the EEA rely on Standard Contractual Clauses (SCCs) in our processor agreements and — where the organisation participates — the EU–US Data Privacy Framework (European Commission adequacy decision)."
       },
       "retention": {
@@ -418,7 +419,7 @@
       },
       "contact": {
         "title": "10. Contact",
-        "p1": "Privacy / GDPR questions: kontakt@hekomimoto.com or phone +48 601 416 332. Controller: Łukasz Włodarczyk Hekomimoto, Obornicka Street 344, 60-689 Poznań, Poland, NIP 7792165819."
+        "p1": "Privacy / GDPR questions: kontakt@hekomimoto.com or phone +48 601 416 332. Controller: Łukasz Włodarczyk Hekomimoto, Obornicka Street 344, 60-689 Poznań, Poland, NIP 7792165819, REGON 301726669."
       }
     }
   },

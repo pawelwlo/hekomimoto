@@ -48,7 +48,8 @@ function canonicalRedirect(request: NextRequest): NextResponse | null {
   url.protocol = "https:";
   url.hostname = CANONICAL_HOST;
   url.port = "";
-  return NextResponse.redirect(url, 308);
+  // 301 is more widely handled than 308 by older clients / proxies
+  return NextResponse.redirect(url, 301);
 }
 
 export default async function middleware(request: NextRequest) {
@@ -57,7 +58,12 @@ export default async function middleware(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
 
-  // Explicit English URL wins
+  // Explicit locale-prefixed URLs win (and set the locale cookie).
+  // Must run before the "saved en cookie → prefix /en" logic, otherwise
+  // /pl/contact becomes /en/pl/contact and 404s.
+  if (pathname === "/pl" || pathname.startsWith("/pl/")) {
+    return withLocaleCookie(intlMiddleware(request), "pl");
+  }
   if (pathname === "/en" || pathname.startsWith("/en/")) {
     return withLocaleCookie(intlMiddleware(request), "en");
   }
@@ -66,8 +72,7 @@ export default async function middleware(request: NextRequest) {
   const existing = request.cookies.get(LOCALE_COOKIE)?.value;
   if (existing === "en") {
     const url = request.nextUrl.clone();
-    url.pathname =
-      pathname === "/" ? "/en" : pathname.startsWith("/en") ? pathname : `/en${pathname}`;
+    url.pathname = pathname === "/" ? "/en" : `/en${pathname}`;
     if (url.pathname !== pathname) {
       return withLocaleCookie(NextResponse.redirect(url), "en");
     }
