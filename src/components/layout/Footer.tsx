@@ -87,7 +87,7 @@ export async function Footer() {
             <li className="inline-flex items-start gap-2">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
               <span>
-                {siteConfig.legalName}
+                {siteConfig.name}
                 <br />
                 {siteConfig.ownerName}
                 <br />

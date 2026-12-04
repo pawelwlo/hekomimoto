@@ -359,7 +359,7 @@
     "error": "Could not send. Please try again or call us.",
     "required": "This field is required.",
     "invalidPhone": "Enter a valid phone number.",
-    "privacy": "We’ll use your details only to reply to this request. See our <privacy>privacy policy</privacy>."
+    "privacy": "We’ll use your details only to reply to this request. The data controller is Łukasz Włodarczyk Hekomimoto (NIP 7792165819). See our <privacy>privacy policy</privacy>."
   },
   "privacyPage": {
     "title": "Privacy policy",
@@ -436,7 +436,7 @@
     "success": "Thank you! Your slot is pending — we’ll email you after confirmation.",
     "prevMonth": "Previous month",
     "nextMonth": "Next month",
-    "privacy": "We’ll use your details only to handle this booking and contact you about it. See our <privacy>privacy policy</privacy>.",
+    "privacy": "We’ll use your details only to handle this booking and contact you about it. The data controller is Łukasz Włodarczyk Hekomimoto (NIP 7792165819). See our <privacy>privacy policy</privacy>.",
     "errors": {
       "slot": "Choose a date and time.",
       "required": "Name, phone and email are required.",

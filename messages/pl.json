@@ -359,7 +359,7 @@
     "error": "Nie udało się wysłać. Spróbuj ponownie lub zadzwoń.",
     "required": "To pole jest wymagane.",
     "invalidPhone": "Podaj prawidłowy numer telefonu.",
-    "privacy": "Twoje dane wykorzystamy wyłącznie do odpowiedzi na to zapytanie. Szczegóły w <privacy>polityce prywatności</privacy>."
+    "privacy": "Twoje dane wykorzystamy wyłącznie do odpowiedzi na to zapytanie. Administratorem danych jest Łukasz Włodarczyk Hekomimoto (NIP 7792165819). Szczegóły w <privacy>polityce prywatności</privacy>."
   },
   "privacyPage": {
     "title": "Polityka prywatności",
@@ -436,7 +436,7 @@
     "success": "Dziękujemy! Termin jest oczekujący — napiszemy po potwierdzeniu.",
     "prevMonth": "Poprzedni miesiąc",
     "nextMonth": "Następny miesiąc",
-    "privacy": "Twoje dane wykorzystamy wyłącznie do obsługi tej rezerwacji i kontaktu w jej sprawie. Szczegóły w <privacy>polityce prywatności</privacy>.",
+    "privacy": "Twoje dane wykorzystamy wyłącznie do obsługi tej rezerwacji i kontaktu w jej sprawie. Administratorem danych jest Łukasz Włodarczyk Hekomimoto (NIP 7792165819). Szczegóły w <privacy>polityce prywatności</privacy>.",
     "errors": {
       "slot": "Wybierz datę i godzinę.",
       "required": "Imię, telefon i e-mail są wymagane.",
